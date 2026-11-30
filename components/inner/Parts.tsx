@@ -126,40 +126,14 @@ export function Intro({ eyebrow, h, sub, how, dark }: { eyebrow?: string; h: str
   );
 }
 
-/* Product brief §4, the CTA block: the band arrives as one object (drift + fade), then headline → sub-line → buttons.
-   The lime triangle knows where the cursor is (PageMotion [data-tri]): it turns and tilts toward it with heavy lag,
-   its gradient's bright end leans toward it, and it brightens as the cursor comes closer or rests on a button. */
-export function Band({ h, sub, tri, eyebrow = "BUILD WITH YUBIT PAY", children }: { h: string; sub: string; tri?: boolean; eyebrow?: string; children: React.ReactNode }) {
-  // Without the product brief's triangle: a plain dark band that grows out of whatever is around it (H8, PageMotion [data-grow]).
-  if (!tri) return (
+/* The dark CTA band, as the Figma frames draw it (no triangle): it grows out of whatever is around it (H8, PageMotion
+   [data-grow]), then headline → sub-line → buttons. */
+export function Band({ h, sub, eyebrow = "BUILD WITH YUBIT PAY", children }: { h: string; sub: string; eyebrow?: string; children: React.ReactNode }) {
+  return (
     <section className="isec band" data-grow data-tone="dark" aria-label={h}>
       <Intro eyebrow={eyebrow} h={h} sub={sub} how="up" dark />
       <div className="ihero-actions" data-r="pop" style={i(3)}>{children}</div>
     </section>
-  );
-  return (
-    <div className="band-wrap" data-r="slab" data-tone="light">
-      <section className="isec band" data-tone="dark" aria-label={h}>
-        <div className="tri-wrap" data-tri aria-hidden="true">
-          <svg className="tri" viewBox="0 0 100 88">
-            <defs>
-              <linearGradient id="tri-g" gradientUnits="userSpaceOnUse" x1="20" y1="80" x2="80" y2="10">
-                <stop offset="0" stopColor="#1C382A" />
-                <stop offset="0.55" stopColor="#5F8F3E" />
-                <stop offset="1" stopColor="#C0F476" />
-              </linearGradient>
-            </defs>
-            <path d="M50 2 L98 86 L2 86 Z" fill="url(#tri-g)" />
-          </svg>
-        </div>
-        <div className="intro-i">
-          <p className="eyebrow slab-1">BUILD WITH YUBIT PAY</p>
-          <h2 className="ih2 slab-1">{h}</h2>
-          <p className="ibody slab-2">{sub}</p>
-        </div>
-        <div className="ihero-actions slab-3">{children}</div>
-      </section>
-    </div>
   );
 }
 

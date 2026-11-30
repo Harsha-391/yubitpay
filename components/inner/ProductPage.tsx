@@ -1,8 +1,7 @@
-import { Accordion } from "@/components/Accordion";
 import { CtaBand, Faq } from "@/components/Sections";
 import { ROUTES } from "@/lib/ia";
 import { Reveal } from "@/lib/motion/Reveal";
-import { BAND_SUB, FAQ, PRICING_NOTE, type Product } from "@/lib/products";
+import { BAND_SUB, PRICING_NOTE, type Product } from "@/lib/products";
 import { PageMotion } from "./PageMotion";
 import { ApiCard, Band, Btn, DOCS, InnerHero, Intro, PriceTable, ProductCard, START } from "./Parts";
 import { Bento, Fan, Rings } from "./Payouts";
@@ -29,7 +28,7 @@ export function ProductPage({ p }: { p: Product }) {
       </InnerHero>
 
       {pay ? <Fan p={p.process} /> : (
-        // §2: a held deck; PageMotion [data-deck] deals the cards to their slots as the section scrolls (pinned on desktop)
+        // §2: a held deck; PageMotion [data-deck] deals the cards to their slots as the row scrolls into view
         <section className="deck-sec" data-deck data-tone="light" aria-label={p.process.h}>
           <div className="isec deck-stage">
             <Intro eyebrow={p.process.eyebrow} h={p.process.h} sub={p.process.sub} how="lines" />
@@ -66,7 +65,7 @@ export function ProductPage({ p }: { p: Product }) {
 
       {pay
         ? <CtaBand href={ROUTES.contact} className="tri-band"><Rings k="band" /></CtaBand>
-        : <Band tri h={p.band.h} sub={BAND_SUB}><Btn href={START}>Get Started</Btn><Btn href={DOCS} kind={p.outline}>Read the docs</Btn></Band>}
+        : <Band h={p.band.h} sub={BAND_SUB}><Btn href={START}>Get Started</Btn><Btn href={DOCS} kind={p.outline}>Read the docs</Btn></Band>}
 
       {/* §5: the pricing slides up from below the section as one piece, already complete; a shimmer crosses each table once it
           rests; rows light on hover. Figma draws no card around it, and stacks the two buttons. */}
@@ -95,12 +94,8 @@ export function ProductPage({ p }: { p: Product }) {
         </div>
       </section>
 
-      {pay ? <Faq eyebrow={false} /> : (
-        <section className="isec ifaq" data-tone="light" aria-label="Frequently asked questions">
-          <Intro eyebrow="A LITTLE MORE CLARITY" h="Good questions. Clear answers." how="chars" />
-          <Accordion items={FAQ} />
-        </section>
-      )}
+      {/* the homepage FAQ (designers' change list, 2026-11-30); Payouts' frame draws it without the eyebrow */}
+      <Faq eyebrow={!pay} />
 
       {pay
         ? <CtaBand href={ROUTES.contact} className="tri-close"><Rings k="close" /></CtaBand>

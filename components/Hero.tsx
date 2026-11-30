@@ -95,10 +95,6 @@ export function Hero() {
           <p className="webhook-amt">₹25,000.00</p>
           <p className="webhook-foot mono">{"200 OK  ·  Webhook delivered"}</p>
         </div>
-        <div className="abs chip label mono" style={{ left: px(483), top: px(373), width: px(290), height: px(40), padding: `0 ${px(16)}` }}>
-          <Icon n="code-xml" w={16} />
-          One integration. More potential.
-        </div>
       </div>
 
       <div className="principles">

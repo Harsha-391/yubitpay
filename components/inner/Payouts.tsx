@@ -34,7 +34,8 @@ const v = (o: Record<string, string | number>) => o as React.CSSProperties;
 
 /* 483:5702 "Group 22": four 299-wide cards fanned to the right, 01 on top. Each card's place is its rotated box's centre in
    Figma, given here as the unrotated top-left (x, y) plus the turn. The deck is held, then dealt out to these places (inner.css
-   "fan"); a card comes to the front when it is hovered, focused or tapped, since the ones behind are mostly covered. */
+   "fan"); a card comes to the front when it is hovered, focused or tapped, since the ones behind are mostly covered. On desktop,
+   scrolling on straightens the fan into a row with a progress bar (the designers' queue, 377:1652; PageMotion "queue"). */
 const FAN = [
   { x: 0, y: 5, h: 262, r: 0, a: d1a, w: d1w },
   { x: 102.82, y: 15.27, h: 242, r: -4, a: d2a, w: d2w },
@@ -66,6 +67,7 @@ export function Fan({ p }: { p: Product["process"] }) {
           })}
         </ol>
       </div>
+      <div className="fan-bar" aria-hidden="true"><i /></div>
     </section>
   );
 }

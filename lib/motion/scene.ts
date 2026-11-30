@@ -35,5 +35,3 @@ export function scene(s: Scene) {
 export const through = (y: number, top: number, height: number, vh: number) => Math.min(1, Math.max(0, (y + vh - top) / (vh + height)));
 // Entering: 0 when its top reaches the bottom of the screen, 1 after it has risen `span` screens.
 export const entering = (y: number, top: number, vh: number, span = 1) => Math.min(1, Math.max(0, (y + vh - top) / (vh * span)));
-// Pin: for a tall section whose child is `position: sticky; top: 0; height: 100svh` — 0 when it pins, 1 when it releases.
-export const pinned = (y: number, top: number, height: number, vh: number) => Math.min(1, Math.max(0, (y - top) / Math.max(1, height - vh)));

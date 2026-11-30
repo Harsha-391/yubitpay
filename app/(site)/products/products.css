@@ -21,17 +21,30 @@
 }
 /* the pattern image is drawn on the card's outer box; absolute children start inside the 1px border */
 .fan-pat { position: absolute; left: -1px; top: -1px; width: calc(299 * var(--u)); height: calc(var(--h) * var(--u)); pointer-events: none; }
-.fan-pat img, .b2-fill img, .rings-pic, .rings-pic img { display: block; width: 100%; height: 100%; }
+.fan-pat img, .b2-fill img { display: block; width: 100%; height: 100%; }
 .fan-no { position: relative; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
 .fan-d { position: relative; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
 .fan-t { font-weight: 600; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
 .fan-p { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
-/* a covered card comes to the front, straightens and lifts: hover, keyboard focus, or a tap (PageMotion toggles .is-up) */
+/* the queue (designers' change list, 2026-11-30; the row and bar of their frame 377:1652): as the section comes up the screen the
+   fan straightens into a row of four while the heading slides left to make room, then the row glides left until the last card
+   is in view and the bar under it follows. PageMotion writes, on .fan: --q (0 fanned → 1 in a row), --qx0 (where the row
+   starts, in Figma px from the deck's left edge) and --drift (px); on the intro its translate; on the bar's mark its translate.
+   Without JS (or with reduced motion) --q stays 0: the fan as drawn. */
+.fan-bar { display: none; }
 @media (min-width: 1100px) {
-  .fan-c:focus-visible, .fan-c.is-up { z-index: 5; translate: 0 calc(-14 * var(--u)); rotate: 0deg; }
+  .fan-c {
+    --lift: 0px;
+    translate: calc((var(--qx0, 0) + var(--i) * 319 - var(--x)) * var(--q, 0) * var(--u) - var(--drift, 0px)) calc((5 - var(--y)) * var(--q, 0) * var(--u) + var(--lift));
+    rotate: calc(var(--r) * (1 - var(--q, 0)));
+  }
+  .fan-bar { display: block; position: relative; width: calc(176 * var(--u)); height: 2px; margin: calc(40 * var(--u)) auto 0; background: var(--cream); opacity: 0; }
+  .fan-bar i { position: absolute; inset: 0 75% 0 0; background: var(--dark); }
+  /* a covered card comes to the front, straightens and lifts: hover, keyboard focus, or a tap (PageMotion toggles .is-up) */
+  .fan-c:focus-visible, .fan-c.is-up { z-index: 5; --lift: calc(-14 * var(--u)); rotate: 0deg; }
 }
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
-  .fan-c:hover { z-index: 5; translate: 0 calc(-14 * var(--u)); rotate: 0deg; }
+  .fan-c:hover { z-index: 5; --lift: calc(-14 * var(--u)); rotate: 0deg; }
 }
 /* entrance: the deck rises as one (all four squared up under 01), then 02–04 are dealt out to the right, each turning to its
    angle as it lands; then their dot patterns surface */
@@ -70,33 +83,13 @@
    curve and one clock; then each card's top row and copy surface */
 .m [data-r="bento"] .b2-c { opacity: 0; transform: translateY(-75vh); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease; }
 .m [data-r="bento"] .b2-col + .b2-col .b2-c { transform: translateY(75vh); }
-.m [data-r="bento"].in .b2-c { opacity: 1; transform: none; }
+/* .b2-col in the selector: it must out-rank the right column's starting offset above, or that column never comes back */
+.m [data-r="bento"].in .b2-col .b2-c { opacity: 1; transform: none; }
 .m [data-r="bento"] .b2-c > :not(.b2-fill) { opacity: 0; transform: translateY(calc(8 * var(--u))); transition: opacity 0.7s ease 1.3s, transform 0.8s var(--ease) 1.3s; }
 .m [data-r="bento"] .b2-c > .b2-d { transition-delay: 1.5s; }
 .m [data-r="bento"].in .b2-c > * { opacity: 1; transform: none; }
 
-/* ------------------------------------------------------------------ Payouts: the CTA bands on their triangles */
-/* each image is placed in Figma px from the frame: its left edge is (crop left − 1400) from the centre line, since the baked canvas
-   starts 700 before a frame that starts 700 before the centre (numbers from scripts/bake-shaders.mjs) */
-.tri-band, .tri-close { position: relative; }
-.tri-band { overflow: clip; }
-.rings { position: absolute; top: 0; z-index: 0; pointer-events: none; }
-.rings-band { left: calc(50% - 208 * var(--u)); width: calc(1367.33 * var(--u)); height: calc(447.33 * var(--u)); transform-origin: 50% 41.5%; }
-.rings-close { left: calc(50% - 30 * var(--u)); width: calc(1060.67 * var(--u)); height: calc(919.33 * var(--u)); transform-origin: 50% 22.8%; }
-:is(.tri-band, .tri-close) .cta-wrap { position: relative; }
-/* the Payouts frame draws the CTA component at 0.92 (its headline 41.4 rather than 45, its panel 247 tall), so the band is
-   100 + 247 + 100 = 447, the height of its triangle image: the panel's own unit is scaled, its width still comes from the band */
-@media (min-width: 1100px) {
-  :is(.tri-band, .tri-close) .cta-wrap { --u0: var(--u); padding-block: calc(100 * var(--u)); }
-  :is(.tri-band, .tri-close) .cta { --u: calc(var(--u0) * 0.92); }
-  .rings-band { height: 100%; } /* the panel's text lands a px or two taller than Figma's: the rings still reach the band's foot */
-}
-/* the closing triangle runs on behind the footer (Figma "Frame 84" fills both): the footer lets it through and paints above it */
-:root main.inner:has(.tri-close) + .closing { position: relative; z-index: 1; background: transparent; }
-/* the rings settle inward when the band is reached (then PageMotion [data-rings] lets them drift toward the cursor) */
-.m .rings[data-r="rings"] { opacity: 0; scale: 1.12; transform: none; transition: opacity 1.4s ease 0.1s, scale 2.2s var(--ease-land); }
-.m .rings[data-r="rings"].in { opacity: 1; scale: 1; }
-@media (hover: hover) and (pointer: fine) { .m .rings { will-change: translate; } }
+/* Payouts: the CTA bands on their triangles — styles in sections.css (the homepage's closing uses them too) */
 
 /* ------------------------------------------------------------------ Collections: white sections, #2e5c40 copy */
 .pp-collections :is(.isec, .deck-sec, .band-wrap):not([data-tone="dark"]) { background: var(--white); color: var(--darkest); }
@@ -155,10 +148,6 @@
   .b2-c { order: var(--i); gap: calc(56 * var(--u)); padding: calc(24 * var(--u)); }
   .b2-t { font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
   .b2-p { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
-
-  /* the triangles sit near the right edge rather than where the 1400 frame would put them */
-  .rings-band { left: calc(85% - 683.55 * var(--u)); }
-  .rings-close { left: calc(85% - 530.24 * var(--u)); }
 
   .pp-collections .steps { grid-template-columns: 1fr 1fr; }
 }

@@ -1,6 +1,7 @@
 import { Accordion, type QA } from "./Accordion";
-import { CodeCard } from "./CodeCard";
 import { FootCol } from "./FootCol";
+import { ApiCard } from "./inner/Parts";
+import { PAYOUTS } from "@/lib/products";
 import Link from "next/link";
 import { FOOTER, ROUTES } from "@/lib/ia";
 import { Icon } from "./Icon";
@@ -51,7 +52,8 @@ export function DeveloperExperience() {
             <Icon n="arrow-up-right-docs" w={18} />
           </a>
         </div>
-        <CodeCard />
+        {/* the /products/payouts hero's card (designers' change list, 2026-11-30) */}
+        <ApiCard request={PAYOUTS.hero.request} body={PAYOUTS.hero.body} response={PAYOUTS.hero.response} reveal />
       </div>
       <ol className="journey" id="journey">
         <li className="journey-bar" aria-hidden="true"><i id="journey-fill" /></li>
@@ -89,7 +91,8 @@ export function Faq({ eyebrow = true }: { eyebrow?: boolean }) {
 }
 
 // Closing CTA band (Figma component "Home / CTA Band"): the last section of most pages.
-// `className` + `children`: a page's own backdrop behind the band (the Payouts frame sets it on a shader triangle).
+// `className` + `children`: a backdrop behind the band — the concentric triangle that runs on behind the footer (Figma
+// "Frame 84", 464:1674 on Payouts, 391:1721 for the homepage) or Payouts' mid-page one.
 export function CtaBand({ label = "Talk to our team", href = "#", className, children }: { label?: string; href?: string; className?: string; children?: React.ReactNode }) {
   return (
     <div className={className ? `closing ${className}` : "closing"} data-tone="dark">

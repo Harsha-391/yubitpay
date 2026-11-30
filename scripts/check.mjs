@@ -137,11 +137,9 @@ async function interactions(page, label, touch) {
   }
   // code card
   await scrollTo(page, (await docTop(page, ".code")) - 100);
-  await page.click("#code-tab-2"); await wait(page, 900);
-  check(await page.evaluate(() => document.querySelector("#code-panel").textContent.includes("requests.post")), "code tab switches to Python", "code tab did not switch");
-  await page.click(".code-send"); await wait(page, 2900);
-  check(await page.evaluate(() => document.querySelector(".code-hook").dataset.open === "true" && /25,000\.00$/.test(document.querySelector(".hook-card .webhook-amt").textContent)), "test request plays through to the webhook (₹25,000.00)", "test request did not complete");
-  await page.screenshot({ path: `${label}/15-code-sent.png` });
+  await wait(page, 1800);
+  check(await page.evaluate(() => document.querySelector(".code.api")?.classList.contains("in") && document.querySelector(".code.api .json").textContent.includes("vendor_1042")), "the Payouts API card reveals with its request", "API card did not reveal");
+  await page.screenshot({ path: `${label}/15-code-card.png` });
   // solutions card
   const card = ".tc-2";
   await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", inline: "center" }), card);

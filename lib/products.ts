@@ -18,12 +18,6 @@ export type Product = {
 const V = "[YOUR PRICING VALUES]";
 export const PRICING_NOTE = "GST as applicable. Rates are not final; all price fields intentionally use [YOUR PRICING VALUES].";
 export const BAND_SUB = "Start in the sandbox. Bring your team and your use case; we’ll help you plan the path to live access.";
-export const FAQ = [
-  { q: "What can I build with Yubit Pay?", a: "Use our APIs to collect payments, send payouts and connect banking workflows to your product. Start with one use case and add more as your business grows." },
-  { q: "Can I test before going live?" },
-  { q: "Which payment rails can I use?" },
-  { q: "What happens during onboarding?" },
-];
 
 export const PAYOUTS: Product = {
   title: "Payouts",

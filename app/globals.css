@@ -134,9 +134,10 @@ h1, h2, h3 { font: inherit; }
 .conn-flip { position: absolute; inset: 0; overflow: hidden; }
 .conn img { position: absolute; width: 428.73%; height: 186.27%; left: 8.29%; top: 18.63%; }
 
+/* frosted glass (designers' change list, 2026-11-30): the connector curves pass behind the cards, softened, not through them */
 .chip {
   display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(16 * var(--u));
-  background: rgba(28, 56, 42, 0.1); border-radius: calc(18 * var(--u)); overflow: clip;
+  background: rgba(28, 56, 42, 0.35); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: calc(18 * var(--u)); overflow: clip;
   box-shadow: inset 0 0 0 1px rgba(240, 243, 232, 0.14), 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, 0.19);
 }
 .chip-sym { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); flex: none; background: var(--deep); border-radius: calc(12 * var(--u)); }
@@ -148,8 +149,6 @@ h1, h2, h3 { font: inherit; }
 .webhook-head { display: flex; align-items: center; justify-content: space-between; font-size: calc(12 * var(--u)); color: var(--lime); line-height: normal; }
 .webhook-amt { font-family: var(--font-rupee), var(--font-dm), sans-serif; font-weight: 600; font-size: calc(30 * var(--u)); line-height: normal; color: var(--white); white-space: nowrap; }
 .webhook-foot { font-size: calc(10 * var(--u)); line-height: normal; color: var(--cream); white-space: pre; }
-.label { background: rgba(46, 92, 64, 0.1); font-size: calc(12 * var(--u)); color: var(--white); line-height: normal; white-space: nowrap; }
-.label svg { flex: none; }
 
 .principles {
   position: relative; width: 100%; max-width: calc(1400 * var(--u)); display: flex; align-items: center; justify-content: space-between;
@@ -194,7 +193,6 @@ h1, h2, h3 { font: inherit; }
 .chip-b { animation: surface 0.9s var(--ease-soft) 2.9s both; }
 .chip-c { animation: surface 0.9s var(--ease-soft) 3s both; }
 .chip-d { animation: surface 0.9s var(--ease-soft) 3.1s both; }
-.label { animation: surface 0.8s var(--ease-soft) 3.4s both; }
 .principle, .vline { animation: drop 0.8s var(--spring-drop) both; }
 .p1 { animation-delay: 4s; }
 .p2 { animation-delay: 4.09s; }
@@ -263,7 +261,7 @@ h1, h2, h3 { font: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .disc, .nav-panel, .nav-menu li, .nav-item svg, .nav-item::after, .code-stage, .hook-card, .tc-chev, .sheet, .sheet-group, .sheet-foot, .nav-burger i { transition: none !important; }
-  .nav, .flutes, .t1, .t2, .sub, .btn-a, .btn-b, .sculpt-wrap, .tri-pop, .conn, .chip, .label, .principle, .vline, .ray i { animation: none !important; }
+  .disc, .nav-panel, .nav-menu li, .nav-item svg, .nav-item::after, .tc-chev, .sheet, .sheet-group, .sheet-foot, .nav-burger i { transition: none !important; }
+  .nav, .flutes, .t1, .t2, .sub, .btn-a, .btn-b, .sculpt-wrap, .tri-pop, .conn, .chip, .principle, .vline, .ray i { animation: none !important; }
   .rays { display: none; }
 }

@@ -31,8 +31,6 @@
 .code-tabs { display: flex; align-items: center; gap: calc(26 * var(--u)); height: calc(48 * var(--u)); padding: 0 calc(24 * var(--u)); border-bottom: 1px solid var(--deep); font-size: calc(12 * var(--u)); line-height: normal; }
 .tab { color: var(--cream); font-family: inherit; font-size: inherit; transition: color 0.3s; }
 .tab[aria-selected="true"] { color: var(--lime); font-weight: 600; }
-.code-stage { overflow: hidden; transition: height 0.4s var(--ease); } /* height set for one transition when a tab changes */
-.code-stage.out .code-body { opacity: 0; transition: opacity 0.15s; }
 .code-body { display: flex; flex-direction: column; gap: calc(9 * var(--u)); padding: calc(24 * var(--u)); color: var(--white); overflow: hidden; }
 .code-body p, .code-body pre { margin: 0; font-family: inherit; line-height: normal; white-space: pre-wrap; }
 .c11 { font-size: calc(11 * var(--u)); }
@@ -40,26 +38,6 @@
 .c13 { font-size: calc(13 * var(--u)); }
 .code-body .json { line-height: 1.9; }
 .code-resp { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(16 * var(--u)) calc(24 * var(--u)); background: var(--dark); font-size: calc(11 * var(--u)); line-height: normal; }
-.code-send {
-  margin: calc(-8 * var(--u)) 0 calc(-8 * var(--u)) auto; min-height: calc(30 * var(--u)); padding: 0 calc(14 * var(--u)); /* negative margins: the row keeps its Figma height */ border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(192, 244, 118, 0.5);
-  font-family: inherit; font-weight: 600; font-size: calc(12 * var(--u)); color: var(--lime); white-space: nowrap; transition: background-color 0.25s, color 0.25s;
-}
-.code-send:disabled { opacity: 0.6; cursor: progress; }
-@media (hover: hover) and (pointer: fine) { .code-send:not(:disabled):hover { background: var(--lime); color: var(--dark); } }
-/* the illustrative round trip: request line lights -> response lands -> webhook slides out from under it */
-.req { margin-inline: calc(-6 * var(--u)); padding-inline: calc(6 * var(--u)); border-radius: calc(6 * var(--u)); }
-.code[data-run="1"] .req { animation: req-hit 0.75s ease-in-out; }
-@keyframes req-hit { 40% { background: rgba(192, 244, 118, 0.18); } }
-.code[data-run="1"] .code-resp > :not(.code-send) { opacity: 0.3; transition: opacity 0.2s; }
-.code[data-run="2"] .code-resp { animation: resp-hit 0.7s ease-out; }
-@keyframes resp-hit { from { background-color: rgba(192, 244, 118, 0.24); } }
-.code-hook[data-open="false"] { grid-template-rows: 0fr; }
-.hook-card {
-  display: flex; flex-direction: column; gap: calc(10 * var(--u)); margin: calc(14 * var(--u)) calc(16 * var(--u)) 0; padding: calc(16 * var(--u)) calc(18 * var(--u));
-  border-radius: calc(16 * var(--u)); background: var(--dark); box-shadow: inset 0 0 0 1px rgba(192, 244, 118, 0.25);
-  opacity: 0; transform: translateY(calc(-14 * var(--u))); transition: opacity 0.4s, transform 0.7s var(--spring-drop);
-}
-.code-hook[data-open="true"] .hook-card { opacity: 1; transform: none; }
 .code-note { text-align: center; font-size: calc(10 * var(--u)); line-height: calc(32 * var(--u)); color: var(--cream); }
 .journey { list-style: none; display: flex; gap: calc(32 * var(--u)); padding-top: calc(32 * var(--u)); border-top: 1px solid var(--deep); line-height: normal; }
 .step { flex: 1 0 0; min-width: 1px; display: flex; align-items: flex-start; gap: calc(16 * var(--u)); }
@@ -93,8 +71,37 @@
 .faq-a p { padding-top: calc(14 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.7; color: var(--deep); }
 .faq-item[data-open="true"] .faq-a { grid-template-rows: 1fr; }
 
-/* closing panel + footer (the Figma leaves this backdrop unfilled, so it renders black) */
-.closing { background: #000; overflow-x: clip; }
+/* closing panel + footer: the dark green, as the designers' "Frame 84" (391:1721) and the inner frames draw it */
+.closing { background: var(--darkest); overflow-x: clip; }
+
+/* the CTA bands on Figma's concentric triangles (Payouts 462:1652 mid-page, 464:1674 / 391:1721 closing + footer).
+   Each image is placed in Figma px from the frame: its left edge is (crop left − 1400) from the centre line, since the baked
+   canvas starts 700 before a frame that starts 700 before the centre (numbers from scripts/bake-shaders.mjs) */
+.tri-band, .tri-close { position: relative; }
+.tri-band { overflow: clip; }
+.rings { position: absolute; top: 0; z-index: 0; pointer-events: none; }
+.rings-pic, .rings-pic img { display: block; width: 100%; height: 100%; }
+.rings-band { left: calc(50% - 208 * var(--u)); width: calc(1367.33 * var(--u)); height: calc(447.33 * var(--u)); transform-origin: 50% 41.5%; }
+.rings-close { left: calc(50% - 30 * var(--u)); width: calc(1060.67 * var(--u)); height: calc(919.33 * var(--u)); transform-origin: 50% 22.8%; }
+:is(.tri-band, .tri-close) .cta-wrap { position: relative; }
+/* Figma draws the CTA component there at 0.92 (its headline 41.4 rather than 45, its panel 247 tall), so the band is
+   100 + 247 + 100 = 447, the height of its triangle image: the panel's own unit is scaled, its width still comes from the band */
+@media (min-width: 1100px) {
+  :is(.tri-band, .tri-close) .cta-wrap { --u0: var(--u); padding-block: calc(100 * var(--u)); }
+  :is(.tri-band, .tri-close) .cta { --u: calc(var(--u0) * 0.92); }
+  .rings-band { height: 100%; } /* the panel's text lands a px or two taller than Figma's: the rings still reach the band's foot */
+}
+@media (max-width: 1099px) {
+  /* the triangles sit near the right edge rather than where the 1400 frame would put them */
+  .rings-band { left: calc(85% - 683.55 * var(--u)); }
+  .rings-close { left: calc(85% - 530.24 * var(--u)); }
+}
+/* the closing triangle runs on behind the footer ("Frame 84" fills both): the footer lets it through and paints above it */
+main:has(.tri-close) + .closing { position: relative; z-index: 1; background: transparent; }
+/* the rings settle inward when the band is reached (then PageMotion [data-rings], on inner pages, lets them drift toward the cursor) */
+.m .rings[data-r="rings"] { opacity: 0; scale: 1.12; transform: none; transition: opacity 1.4s ease 0.1s, scale 2.2s var(--ease-land); }
+.m .rings[data-r="rings"].in { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) { .m .rings { will-change: translate; } }
 .cta-wrap { padding-top: calc(64 * var(--u)); contain-intrinsic-size: auto calc(330 * var(--u)); }
 .cta { position: relative; overflow: clip; display: flex; align-items: center; gap: calc(40 * var(--u)); padding: calc(48 * var(--u)); background: var(--deep); border: 1px solid var(--dark); border-radius: calc(28 * var(--u)); }
 .cta-glow { position: absolute; left: calc(749 * var(--u)); top: calc(-301 * var(--u)); pointer-events: none; }
@@ -143,13 +150,12 @@
 .m .code .cl { opacity: 0; animation: settle 0.5s var(--ease) both paused; animation-delay: calc(0.5s + var(--i, 0) * 120ms); }
 .m .code.in .cl { animation-play-state: running; }
 .m .code .resp { opacity: 0; }
-.m .code.in .code-body.swap .cl { animation: settle 0.35s var(--ease) both running; animation-delay: calc(var(--i, 0) * 40ms); } /* after a tab switch: quick, no entrance delay */
 .m .code.in .resp { animation: drop-in 0.8s var(--spring-drop) 1.2s both; }
 @keyframes settle { from { opacity: 0; transform: translateY(calc(6 * var(--u))); } to { opacity: 1; transform: none; } }
 @keyframes drop-in { from { opacity: 0; transform: translateY(calc(-10 * var(--u))); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy-btn, .code[data-run] .req, .code[data-run] .code-resp { animation: none !important; }
+  .copy-btn { animation: none !important; }
   .roll > span, .roll::after, .faq-a, .btn, .sol-arrow { transition: none !important; }
 }
 
