@@ -9,6 +9,9 @@ export const ROUTES = {
   docs: "/developers/docs",
   contact: "/contact",
   privacy: "/privacy",
+  terms: "/terms",
+  refund: "/refund",
+  dashboard: "/dashboard",
 };
 
 export const NAV: Group[] = [

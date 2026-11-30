@@ -1,0 +1,6 @@
+/* /maintenance: the inner hero fills the screen; the brand sits where the nav would (inner nav padding 26). */
+.mt { position: relative; }
+/* beats inner.css's desktop `.m .inner > :not(.ihero) { position: relative }` (the slide-over-the-hero rule) */
+.inner.mt > .mt-bar.sec { position: absolute; z-index: 2; inset: 0 0 auto; padding-block: calc(26 * var(--u)); padding-top: max(calc(26 * var(--u)), env(safe-area-inset-top)); }
+.mt .brand { width: max-content; }
+.mt .ihero { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }

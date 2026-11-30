@@ -1,12 +1,15 @@
 // Product pages: copy word for word from Figma (Products / Payouts 144:11886, Collections 144:11464, UPI 144:11083).
 // One template, three data sets. FAQ answers 2–4 do not exist in Figma, so those questions have no answer here.
+// The Payouts frame has since been redrawn (no hero eyebrow or tags, no eyebrows on its process and feature sections), so
+// those fields are optional; `outline` is the frame's secondary button: a --deep outline (Payouts) or a lime one.
 export type Table = { head: string[]; rows: string[][] };
 export type CardKey = "payouts" | "collections" | "open-banking";
 export type Product = {
   title: string;
-  hero: { eyebrow: string; lines: [string, string]; sub: string; request: string; body: string; response: string };
-  process: { eyebrow: string; h: string; sub?: string; steps: { t: string; d: string }[] };
-  panels: { eyebrow: string; h: string; sub: string; items: { t: string; d: string }[] };
+  outline: "line" | "edge";
+  hero: { eyebrow?: string; lines: [string, string]; sub: string; request: string; body: string; response: string };
+  process: { eyebrow?: string; h: string; sub?: string; steps: { t: string; d: string }[] };
+  panels: { eyebrow?: string; h: string; sub: string; items: { t: string; d: string }[] };
   band: { h: string };
   pricing: { eyebrow: string; h: string; name: string; sub: string; tables: Table[]; second: { label: string; href: string } };
   connected: { eyebrow: string; h: string; cards: [CardKey, CardKey] };
@@ -24,15 +27,16 @@ export const FAQ = [
 
 export const PAYOUTS: Product = {
   title: "Payouts",
+  outline: "line",
   hero: {
-    eyebrow: "PAYOUTS API", lines: ["Move money.", "Keep building."],
+    lines: ["Move money.", "Keep building."],
     sub: "Pay vendors, partners and customers through one developer-friendly API. Follow every transfer from request to confirmation.",
     request: "/v1/payouts",
     body: `{\n  "amount": 2500000,\n  "currency": "INR",\n  "mode": "IMPS",\n  "reference_id": "vendor_1042"\n}`,
     response: `{ "status": "processing" }`,
   },
   process: {
-    eyebrow: "FROM REQUEST TO RECONCILED", h: "A clear path for every payout.", sub: "Start with a verified recipient. End with a traceable payment record.",
+    h: "A clear path for every payout.", sub: "Start with a verified recipient. End with a traceable payment record.",
     steps: [
       { t: "Add a recipient", d: "Use bank account details and IFSC, or an eligible UPI ID. Validate details before sending." },
       { t: "Create a payout", d: "Choose IMPS, NEFT, RTGS or UPI. Attach a unique business reference." },
@@ -41,7 +45,7 @@ export const PAYOUTS: Product = {
     ],
   },
   panels: {
-    eyebrow: "BUILT FOR YOUR OPERATIONS", h: "Less chasing. More clarity.", sub: "Connect your product and finance workflow without losing the details.",
+    h: "Less chasing. More clarity.", sub: "Connect your product and finance workflow without losing the details.",
     items: [
       { t: "Four rails. One integration.", d: "Send IMPS, NEFT, RTGS and UPI transfers to eligible bank accounts or UPI IDs. Choose the rail that fits your workflow." },
       { t: "24/7 instant transfers", d: "Build around instant-transfer rails where available. Processing remains subject to bank, rail and beneficiary availability." },
@@ -64,6 +68,7 @@ export const PAYOUTS: Product = {
 
 export const COLLECTIONS: Product = {
   title: "Collections",
+  outline: "edge",
   hero: {
     eyebrow: "COLLECTIONS API", lines: ["Every payment.", "In the right place."],
     sub: "Create a unique virtual account for each customer. Receive funds, get alerts and match collections to your ledger without the guesswork.",
@@ -101,6 +106,7 @@ export const COLLECTIONS: Product = {
 
 export const UPI: Product = {
   title: "UPI",
+  outline: "edge",
   hero: {
     eyebrow: "UPI API", lines: ["Meet customers", "where they pay."],
     sub: "Create merchant UPI IDs, generate QR codes and connect payment callbacks to your product. Familiar payments. A clearer developer workflow.",

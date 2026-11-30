@@ -9,6 +9,10 @@ mkdirSync("assets/img", { recursive: true });
 const jobs = [
   ["connector", 1552], // sprite shown at 776 css px -> 2x
   ["about-sculpture", 1216, "jpg"], // /about artwork shown at 608 css px -> 2x (Figma serves it as a JPEG)
+  // Payouts: Figma's shader fills and deck patterns, rendered by scripts/bake-shaders.mjs (full size; already cropped)
+  ["shader-tri-band", 2051], ["shader-tri-close", 1591],
+  ["shader-bento-1", 613], ["shader-bento-2", 613], ["shader-bento-3", 613], ["shader-bento-4", 613],
+  ["deck-1", 598], ["deck-2", 598], ["deck-3", 598], ["deck-4", 598],
 ];
 for (const [name, w, ext = "png"] of jobs) {
   const src = sharp(`assets/raw/${name}.${ext}`).resize({ width: w });

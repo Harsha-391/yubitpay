@@ -12,11 +12,24 @@ import { unit } from "@/lib/viewport";
                  Scrubbed, so it gathers back into the deck when you scroll up.
     [data-tri]   §4 the CTA triangle follows the cursor through water: it turns and tilts toward it, its gradient's bright
                  end leans toward it, and it brightens with proximity. A loop that runs only while it is still settling.
+    [data-rings] §4 on Payouts, where the triangle is Figma's shader: the rings drift toward the cursor, with the same heavy lag.
+    [data-fan]   Payouts' fanned deck: a tap brings a covered card to the front (hover and focus do it in CSS). Not motion, so it
+                 is wired up under reduced motion too.
 */
 export function PageMotion() {
   useEffect(() => {
-    if (!document.documentElement.classList.contains("m")) return;
     const offs: (() => void)[] = [];
+    const fans = [...document.querySelectorAll<HTMLElement>("[data-fan]")];
+    const tap = (e: Event) => {
+      const c = (e.target as Element).closest<HTMLElement>(".fan-c");
+      if (!c) return;
+      const up = !c.classList.contains("is-up");
+      c.parentElement!.querySelectorAll(".is-up").forEach((x) => x.classList.remove("is-up"));
+      c.classList.toggle("is-up", up);
+    };
+    fans.forEach((f) => f.addEventListener("click", tap));
+    offs.push(() => fans.forEach((f) => f.removeEventListener("click", tap)));
+    if (!document.documentElement.classList.contains("m")) return () => offs.forEach((f) => f());
 
     // ---- §2 the deck
     const { put } = createPut();
@@ -157,6 +170,38 @@ export function PageMotion() {
         tgt.rz = nx * 12; tgt.rx = -ny * 14;
         tgt.g = 1 - clamp(Math.hypot(e.clientX - tx, e.clientY - ty) / (Math.hypot(b.width, b.height) * 0.55));
         wake();
+      };
+      window.addEventListener("pointermove", move, { passive: true });
+      offs.push(() => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); });
+    }
+
+    // ---- §4 on Payouts: the shader rings lean toward the cursor while it is over (or near) their band, and ease home when it
+    //      leaves. Only `translate` is written; the loop stops once every layer has settled.
+    const rings = [...document.querySelectorAll<HTMLElement>("[data-rings]")].map((el) => ({ el, band: el.parentElement!, x: 0, y: 0, tx: 0, ty: 0 }));
+    if (rings.length && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let raf = 0, last = 0;
+      const tick = (t: number) => {
+        const dt = Math.min(64, last ? t - last : 16); last = t;
+        const k = 1 - Math.exp(-dt / 650);
+        let busy = false;
+        for (const s of rings) {
+          s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k;
+          if (Math.abs(s.tx - s.x) > 0.05 || Math.abs(s.ty - s.y) > 0.05) busy = true; else { s.x = s.tx; s.y = s.ty; }
+          put(s.el, "translate", `${s.x.toFixed(1)}px ${s.y.toFixed(1)}px`);
+        }
+        raf = busy ? requestAnimationFrame(tick) : 0;
+        if (!raf) last = 0;
+      };
+      const move = (e: PointerEvent) => {
+        const u = unit();
+        let changed = false;
+        for (const s of rings) {
+          const b = s.band.getBoundingClientRect(), near = e.clientY > b.top - 120 && e.clientY < b.bottom + 120;
+          const tx = near ? clamp(((e.clientX - b.left) / b.width) * 2 - 1, -1, 1) * 22 * u : 0;
+          const ty = near ? clamp(((e.clientY - b.top) / b.height) * 2 - 1, -1, 1) * 14 * u : 0;
+          if (tx !== s.tx || ty !== s.ty) { s.tx = tx; s.ty = ty; changed = true; }
+        }
+        if (changed && !raf) raf = requestAnimationFrame(tick);
       };
       window.addEventListener("pointermove", move, { passive: true });
       offs.push(() => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); });

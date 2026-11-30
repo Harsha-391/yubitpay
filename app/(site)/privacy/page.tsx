@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/Icon";
-import { Btn } from "@/components/inner/Parts";
-import { PageMotion } from "@/components/inner/PageMotion";
-import { Reveal } from "@/lib/motion/Reveal";
-import { ROUTES } from "@/lib/ia";
+import { LegalPage } from "@/components/inner/Legal";
 import "./privacy.css";
 
 export const metadata: Metadata = { title: "Privacy Policy — Yubit Pay" };
@@ -43,65 +39,15 @@ const SECTIONS: [string, string[]][] = [
     "For privacy questions use [CONFIRMED PRIVACY EMAIL] and [CONFIRMED BUSINESS ADDRESS]. These are contact placeholders, not approved addresses. Example email: privacy@yubitpay.example.",
   ]],
 ];
-const nn = (n: number) => String(n + 1).padStart(2, "0");
-
-/*
-  /privacy. Long-form reading, so the motion is quiet: the compact header loads (title rises from its mask, the description
-  surfaces, the draft pill pops, the date drops); the article itself has no entrances. The contents list is sticky beside it
-  (L7) and marks the section being read ([data-spy]).
-*/
+// /privacy (layout and motion: components/inner/Legal.tsx)
 export default function Page() {
   return (
-    <main className="inner p2">
-      <section className="ihero lg-head" data-load="legal" aria-label="Privacy Policy">
-        <Icon n="legal-glow" w={780} h={800} className="lg-glow" />
-        <div className="flutes" aria-hidden="true" />
-        <div className="ihero-in sec lg-in">
-          <p className="eyebrow ihero-eb">LEGAL / DRAFT DOCUMENT</p>
-          <h1 className="lg-h"><span>Privacy Policy</span></h1>
-          <p className="ihero-sub lg-sub">How information may be collected, used and protected across Yubit Pay. A readable draft for review, not a published privacy commitment.</p>
-          <div className="lg-status">
-            <span className="lg-pill">Draft for legal review</span>
-            <span className="mono lg-date">Updated: [DATE TO BE CONFIRMED]</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="isec p2-sec lg-article" data-tone="light" aria-label="Privacy Policy draft">
-        <div className="p2-notice">
-          <p className="p2-notice-t lg-nt">Draft for legal review — not approved policy</p>
-          <p className="p2-p14">Sample drafting content for design review, not legal advice. Confirm the legal entity, actual business practices and applicable law before publication. This mockup makes no final legal or business commitments.</p>
-        </div>
-        <div className="lg-layout">
-          <nav className="lg-toc" aria-label="On this page">
-            <p className="p2-eb">ON THIS PAGE</p>
-            <div className="lg-toc-list" data-spy>
-              {SECTIONS.map(([t], n) => <a key={t} href={`#section-${nn(n)}`}>{nn(n)}  {t}</a>)}
-            </div>
-            <p className="mono lg-toc-note">Sticky TOC pattern<br />Static design · focus shown</p>
-          </nav>
-          <div className="lg-body">
-            {SECTIONS.map(([t, ps], n) => (
-              <section key={t} id={`section-${nn(n)}`} className="lg-sec" aria-label={t}>
-                <p className="mono lg-ref">#section-{nn(n)}</p>
-                <h2 className="lg-h2">{nn(n)}. {t}</h2>
-                {ps.map((p) => <p key={p.slice(0, 24)} className="p2-p">{p}</p>)}
-              </section>
-            ))}
-            <div className="p2-notice">
-              <p className="p2-notice-t lg-nt">Questions about this draft?</p>
-              <p className="p2-p14">Contact [CONFIRMED LEGAL CONTACT EMAIL]. Example only: legal@yubitpay.example. Business address: [CONFIRMED BUSINESS ADDRESS]. Replace these placeholders and obtain legal approval before publication.</p>
-            </div>
-            <div className="ihero-actions">
-              <Btn href={ROUTES.contact} kind="edge">Contact the team</Btn>
-              <Btn href="#" kind="edge">Back to top</Btn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Reveal />
-      <PageMotion />
-    </main>
+    <LegalPage
+      title="Privacy Policy"
+      sub="How information may be collected, used and protected across Yubit Pay. A readable draft for review, not a published privacy commitment."
+      sections={SECTIONS}
+      tocNote={<>Sticky TOC pattern<br />Static design · focus shown</>}
+      outro="Contact [CONFIRMED LEGAL CONTACT EMAIL]. Example only: legal@yubitpay.example. Business address: [CONFIRMED BUSINESS ADDRESS]. Replace these placeholders and obtain legal approval before publication."
+    />
   );
 }

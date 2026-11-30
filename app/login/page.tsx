@@ -25,7 +25,7 @@ export default function Page() {
         <p className="p2-p">Sign in to your workspace. Keep your payment operations connected.</p>
       </div>
       <StaticForm
-        className="au-f" label="Sign in" busy="◌ Signing in…" keep
+        className="au-f" label="Sign in" busy="◌ Signing in…" keep go={ROUTES.dashboard}
         done={<div className="p2-notice"><p className="p2-notice-t">✓ You’re signed in.</p><p className="p2-p14">Your workspace is ready.</p></div>}
       >
         <div className="p2-field" style={i(2)}>

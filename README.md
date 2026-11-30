@@ -6,6 +6,7 @@ Built from the Figma file `94SjQ6YLHVWuktOzdIAwZz` (node `245:7347`) and `guidli
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm run start
+node scripts/bake-shaders.mjs   # only if the Payouts shader fills or deck patterns change: renders them to assets/raw (Figma's shader modules in headless Chromium WebGPU), then run build-assets
 node scripts/build-assets.mjs   # only if assets/raw or assets/icons change (regenerates AVIF/WebP + icon sprite)
 node scripts/check.mjs          # dev-only checks + screenshots against a running server (see "Checking" below)
 ```
@@ -26,7 +27,9 @@ node scripts/check.mjs          # dev-only checks + screenshots against a runnin
 | `app/mobile.css` | phone + tablet overrides (own sizes and stacked layouts, not the desktop numbers scaled down) |
 | `components/sprite.generated.ts` | Figma SVG icons + logo as one inline sprite (`node scripts/build-assets.mjs`) |
 | `app/(site)/…/page.tsx` + its `.css` | the inner pages (products, use cases, pricing, developers, about, contact, privacy), each from its own Figma frame; `app/login`, `app/signup` sit outside the site layout. Section-by-section motion: `docs/pages.md` |
-| `components/inner/` | `Parts.tsx` (hero with one load sequence per page, intro, buttons, band, tables, cards), `PageMotion.tsx` (deck, stack, grow, sequence, word fill, scroll-spy, CTA triangle), `StaticForm.tsx` (the Figma forms are static: they validate and confirm, nothing is sent), `Password.tsx`, `Auth.tsx` |
+| `components/inner/` | `Parts.tsx` (hero with one load sequence per page, intro, buttons, band, tables, cards), `Payouts.tsx` (the redrawn Payouts frame's fanned deck, shader cards and CTA triangles, from baked images), `PageMotion.tsx` (deck, stack, grow, sequence, word fill, scroll-spy, CTA triangle and rings, deck tap), `StaticForm.tsx` (the Figma forms are static: they validate and confirm, nothing is sent), `Password.tsx`, `Auth.tsx` |
+| `app/dashboard/` + `components/inner/Dash*.tsx`, `AccountList`, `PayoutHistory`, `UpiTools`, `SettingsTools` | the sandbox dashboard (7 routes, Figma `144:3360`–`144:7117`); sample data in `lib/dashboard.ts`; nothing is sent anywhere. Icons from those frames are `assets/icons/d-*.svg` (stroke `currentColor`) |
+| `app/not-found.tsx`, `app/(site)/terms`, `refund`, `thank-you`, `app/maintenance` | 404, Terms, Refund, Thank you and Maintenance, built without a Figma design (see `docs/pages.md`) |
 | `app/inner.css`, `app/inner-mobile.css` | shared inner-page styles, including the `.p2` palette the docs / sandbox / company / auth frames are drawn in |
 
 Motion is CSS + compositor transforms only (no canvas / WebGL, no video). References: `guidlines/reference source code` (loopsii.com) and `guidlines/gokiwi reference code`.

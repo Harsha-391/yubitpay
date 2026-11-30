@@ -29,7 +29,7 @@ export default function Page() {
           <p className="p2-p">Create your sandbox account. Explore the APIs before you plan live access.</p>
         </div>
         <StaticForm
-          className="au-f" label="Get Started" busy="Creating account…" keep
+          className="au-f" label="Get Started" busy="Creating account…" keep go="/thank-you"
           done={<div className="p2-notice"><p className="p2-notice-t">✓ You’re signed in.</p><p className="p2-p14">Sandbox account activated instantly; live access subject to onboarding.</p></div>}
         >
           <div className="p2-field" style={i(2)}>

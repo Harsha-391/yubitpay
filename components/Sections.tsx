@@ -70,11 +70,12 @@ export function DeveloperExperience() {
   );
 }
 
-export function Faq() {
+// `eyebrow={false}`: the Payouts frame's instance, which drops the eyebrow
+export function Faq({ eyebrow = true }: { eyebrow?: boolean }) {
   return (
     <section className="sec faq" aria-label="Frequently asked questions" data-tone="light">
       <div className="faq-intro">
-        <p className="eyebrow dark" data-r="up">A LITTLE MORE CLARITY</p>
+        {eyebrow && <p className="eyebrow dark" data-r="up">A LITTLE MORE CLARITY</p>}
         <Chars className="h2 ink" lines={["Good questions.", "Clear answers."]} />
         <p className="faq-more" data-r="up" style={i(1)}>Have something else in mind?</p>
         <a className="faq-link" href="#" data-r="up" style={i(2)}>
@@ -88,9 +89,11 @@ export function Faq() {
 }
 
 // Closing CTA band (Figma component "Home / CTA Band"): the last section of most pages.
-export function CtaBand({ label = "Talk to our team", href = "#" }: { label?: string; href?: string }) {
+// `className` + `children`: a page's own backdrop behind the band (the Payouts frame sets it on a shader triangle).
+export function CtaBand({ label = "Talk to our team", href = "#", className, children }: { label?: string; href?: string; className?: string; children?: React.ReactNode }) {
   return (
-    <div className="closing" data-tone="dark">
+    <div className={className ? `closing ${className}` : "closing"} data-tone="dark">
+      {children}
       <section className="cta-wrap sec" aria-label="Build with Yubit Pay">
         <div className="cta" data-r="up" data-spot data-tilt>
           <Icon n="conversion-glow" w={600} className="cta-glow" />
@@ -132,7 +135,8 @@ export function Footer() {
           <p>© 2026 Yubit Pay. All rights reserved.</p>
           <div className="legal-links">
             <Link href={ROUTES.privacy}>Privacy policy</Link>
-            <a href="#">Terms of service</a>
+            <Link href={ROUTES.terms}>Terms of service</Link>
+            <Link href={ROUTES.refund}>Refund policy</Link>
           </div>
           <p>India · English</p>
         </div>

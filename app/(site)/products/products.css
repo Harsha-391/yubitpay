@@ -1,0 +1,167 @@
+/* /products/payouts · collections · upi (components/inner/ProductPage.tsx). Figma px × --u, as everywhere.
+   Payouts (144:11886) is the redrawn frame: fanned deck, shader cards, CTA bands on shader triangles. Collections (144:11464) and
+   UPI (144:11083) keep the template in their own palettes. */
+
+/* ------------------------------------------------------------------ Payouts: type */
+.pp-h2 { font-weight: 700; font-size: calc(48 * var(--u)); line-height: calc(56 * var(--u)); letter-spacing: calc(-1 * var(--u)); color: var(--dark); }
+.pp-sub20, .pp-sub16, .fan-no, .fan-p, .b2-no, .b2-p { font-family: var(--font-satoshi), var(--font-dm), sans-serif; }
+.pp-sub20 { font-size: calc(20 * var(--u)); line-height: calc(28 * var(--u)); color: var(--deep); }
+.pp-sub16 { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); color: var(--deep); }
+
+/* ------------------------------------------------------------------ Payouts: the fanned deck (483:5702 "Group 22") */
+.fan-row { display: flex; align-items: center; justify-content: space-between; gap: calc(40 * var(--u)); }
+.fan-intro { flex: none; width: calc(443 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.fan { position: relative; flex: none; width: calc(643 * var(--u)); height: calc(272 * var(--u)); list-style: none; }
+.fan-c {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); z-index: calc(4 - var(--i)); rotate: var(--r);
+  width: calc(299 * var(--u)); height: calc(var(--h) * var(--u)); overflow: clip;
+  display: flex; flex-direction: column; justify-content: space-between; padding: calc(24 * var(--u));
+  background: var(--dark); border: 1px solid var(--cream); border-radius: calc(16 * var(--u)); color: var(--white);
+  transition: translate 0.55s var(--ease), rotate 0.55s var(--ease); outline-offset: 4px;
+}
+/* the pattern image is drawn on the card's outer box; absolute children start inside the 1px border */
+.fan-pat { position: absolute; left: -1px; top: -1px; width: calc(299 * var(--u)); height: calc(var(--h) * var(--u)); pointer-events: none; }
+.fan-pat img, .b2-fill img, .rings-pic, .rings-pic img { display: block; width: 100%; height: 100%; }
+.fan-no { position: relative; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
+.fan-d { position: relative; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.fan-t { font-weight: 600; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
+.fan-p { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
+/* a covered card comes to the front, straightens and lifts: hover, keyboard focus, or a tap (PageMotion toggles .is-up) */
+@media (min-width: 1100px) {
+  .fan-c:focus-visible, .fan-c.is-up { z-index: 5; translate: 0 calc(-14 * var(--u)); rotate: 0deg; }
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .fan-c:hover { z-index: 5; translate: 0 calc(-14 * var(--u)); rotate: 0deg; }
+}
+/* entrance: the deck rises as one (all four squared up under 01), then 02–04 are dealt out to the right, each turning to its
+   angle as it lands; then their dot patterns surface */
+@keyframes fan-rise { from { transform: translateY(calc(48 * var(--u))); opacity: 0; } }
+@keyframes fan-deal { from { translate: calc(var(--x) * -1 * var(--u)) calc((5 - var(--y)) * var(--u)); rotate: 0deg; } }
+@keyframes fan-dots { from { opacity: 0; } }
+@keyframes fan-in-m { from { translate: 0 calc(40 * var(--u)); rotate: var(--r); opacity: 0; } } /* phones and tablets */
+.m [data-r="fan"] { opacity: 1; transform: none; }
+.m [data-r="fan"]:not(.in) { opacity: 0; }
+.m [data-r="fan"]:not(.in) .fan-c { translate: calc(var(--x) * -1 * var(--u)) calc((5 - var(--y)) * var(--u)); rotate: 0deg; }
+.m [data-r="fan"].in { animation: fan-rise 0.8s var(--ease-land) 0.1s backwards; }
+.m [data-r="fan"].in .fan-c { animation: fan-deal 1.05s var(--ease-land) calc(0.6s + (var(--i) - 1) * 0.13s) backwards; }
+.m [data-r="fan"].in .fan-pat { animation: fan-dots 0.9s ease calc(1.25s + var(--i) * 0.12s) backwards; }
+
+/* ------------------------------------------------------------------ Payouts: shader cards (506:1715) */
+.b2-sec { overflow: clip; }
+.b2-intro { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.b2 { display: flex; align-items: flex-start; gap: calc(30 * var(--u)); }
+.b2-col { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.b2-col + .b2-col { padding-top: calc(78 * var(--u)); }
+.b2-c { position: relative; overflow: clip; display: flex; flex-direction: column; gap: calc(179 * var(--u)); padding: calc(31 * var(--u)); background: var(--dark); border-radius: calc(24 * var(--u)); color: var(--white); }
+.b2-fill { position: absolute; inset: 0; pointer-events: none; }
+.b2-fill img { object-fit: cover; transition: scale 1.4s var(--ease); }
+.b2-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+.b2-no { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); color: var(--lime); }
+.b2-arrow { transition: translate 0.5s var(--ease); }
+.b2-d { position: relative; display: flex; flex-direction: column; gap: calc(15 * var(--u)); }
+.b2-t { font-weight: 600; font-size: calc(32 * var(--u)); line-height: calc(40 * var(--u)); letter-spacing: calc(-0.5 * var(--u)); }
+.b2-p { font-size: calc(20 * var(--u)); line-height: calc(28 * var(--u)); color: var(--cream); }
+/* hover: the noise drifts closer and the arrow leans out of its corner */
+@media (hover: hover) and (pointer: fine) {
+  .b2-c:hover .b2-fill img { scale: 1.07; }
+  .b2-c:hover .b2-arrow { translate: calc(5 * var(--u)) calc(-5 * var(--u)); }
+}
+/* entrance (brief §3): the left column falls from beyond the section's top, the right one rises from beyond its bottom, on one
+   curve and one clock; then each card's top row and copy surface */
+.m [data-r="bento"] .b2-c { opacity: 0; transform: translateY(-75vh); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease; }
+.m [data-r="bento"] .b2-col + .b2-col .b2-c { transform: translateY(75vh); }
+.m [data-r="bento"].in .b2-c { opacity: 1; transform: none; }
+.m [data-r="bento"] .b2-c > :not(.b2-fill) { opacity: 0; transform: translateY(calc(8 * var(--u))); transition: opacity 0.7s ease 1.3s, transform 0.8s var(--ease) 1.3s; }
+.m [data-r="bento"] .b2-c > .b2-d { transition-delay: 1.5s; }
+.m [data-r="bento"].in .b2-c > * { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------------ Payouts: the CTA bands on their triangles */
+/* each image is placed in Figma px from the frame: its left edge is (crop left − 1400) from the centre line, since the baked canvas
+   starts 700 before a frame that starts 700 before the centre (numbers from scripts/bake-shaders.mjs) */
+.tri-band, .tri-close { position: relative; }
+.tri-band { overflow: clip; }
+.rings { position: absolute; top: 0; z-index: 0; pointer-events: none; }
+.rings-band { left: calc(50% - 208 * var(--u)); width: calc(1367.33 * var(--u)); height: calc(447.33 * var(--u)); transform-origin: 50% 41.5%; }
+.rings-close { left: calc(50% - 30 * var(--u)); width: calc(1060.67 * var(--u)); height: calc(919.33 * var(--u)); transform-origin: 50% 22.8%; }
+:is(.tri-band, .tri-close) .cta-wrap { position: relative; }
+/* the Payouts frame draws the CTA component at 0.92 (its headline 41.4 rather than 45, its panel 247 tall), so the band is
+   100 + 247 + 100 = 447, the height of its triangle image: the panel's own unit is scaled, its width still comes from the band */
+@media (min-width: 1100px) {
+  :is(.tri-band, .tri-close) .cta-wrap { --u0: var(--u); padding-block: calc(100 * var(--u)); }
+  :is(.tri-band, .tri-close) .cta { --u: calc(var(--u0) * 0.92); }
+  .rings-band { height: 100%; } /* the panel's text lands a px or two taller than Figma's: the rings still reach the band's foot */
+}
+/* the closing triangle runs on behind the footer (Figma "Frame 84" fills both): the footer lets it through and paints above it */
+:root main.inner:has(.tri-close) + .closing { position: relative; z-index: 1; background: transparent; }
+/* the rings settle inward when the band is reached (then PageMotion [data-rings] lets them drift toward the cursor) */
+.m .rings[data-r="rings"] { opacity: 0; scale: 1.12; transform: none; transition: opacity 1.4s ease 0.1s, scale 2.2s var(--ease-land); }
+.m .rings[data-r="rings"].in { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) { .m .rings { will-change: translate; } }
+
+/* ------------------------------------------------------------------ Collections: white sections, #2e5c40 copy */
+.pp-collections :is(.isec, .deck-sec, .band-wrap):not([data-tone="dark"]) { background: var(--white); color: var(--darkest); }
+.pp-collections .eyebrow.dark, .pp-collections .isec:not([data-tone="dark"]) :is(.ibody, .plan .step-d14, .pcard-p), .pp-collections .faq-a p { color: #2e5c40; }
+.pp-collections .pt-head { background: var(--white); color: #2e5c40; }
+.pp-collections :is(.pcard-prev, .pv-status) { background: var(--white); }
+/* the step cards: a lime card set inside a dark one (inset 10 at the sides, 20 above and below); the number sits 8 left of the copy */
+.pp-collections .steps { grid-template-columns: repeat(4, calc(290 * var(--u))); }
+.pp-collections .step-c { gap: 0; padding: calc(20 * var(--u)) calc(10 * var(--u)); background: var(--dark); border: 0; }
+.pp-collections .step-in { display: flex; flex-direction: column; gap: calc(14 * var(--u)); min-height: calc(140 * var(--u)); padding: calc(10 * var(--u)) calc(15 * var(--u)); background: var(--lime); border-radius: calc(16 * var(--u)); color: var(--dark); }
+.pp-collections .step-in > :not(.step-no) { padding-left: calc(8 * var(--u)); }
+.pp-collections .step-in :is(.step-no, .step-d14) { color: var(--dark); }
+
+/* ------------------------------------------------------------------ UPI: the developer frames' palette (.p2 on <main>) */
+.pp-upi .ihero-in { gap: calc(32 * var(--u)); } /* this hero keeps the product template's spacing */
+.pp-upi :is(.isec, .deck-sec, .band-wrap):not([data-tone="dark"]) { background: var(--paper); color: var(--ink); }
+.pp-upi .eyebrow.dark, .pp-upi .isec:not([data-tone="dark"]) :is(.ibody, .plan .step-d14, .pcard-p) { color: var(--muted); }
+.pp-upi .step-c { background: var(--deep); border-color: var(--line); color: var(--white); }
+.pp-upi .step-no { color: var(--cream); }
+.pp-upi .step-c .step-d14 { color: #e8f5d0; }
+.pp-upi :is(.panel, .pcard, .ptable) { background: var(--field); border-color: var(--line); }
+.pp-upi .pt-head { background: var(--tint); color: var(--muted); }
+.pp-upi .pt-row::after { background: var(--line); }
+.pp-upi .pcard-prev { background: var(--tint); }
+.pp-upi :is(.pv-entry, .pv-status) { background: var(--field); color: var(--ink); }
+.pp-upi .pv-entry i { background: #d3e6bb; }
+.pp-upi :is(.pv-va, .pv-rail) { color: var(--muted); }
+.pp-upi .cta { background: #1b382a; border-color: #35503e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-c, .b2-fill img, .b2-arrow { transition: none; }
+}
+
+/* ------------------------------------------------------------------ phone + tablet */
+@media (max-width: 1099px) {
+  .pp-h2 { font-size: calc(32 * var(--u)); line-height: 1.15; letter-spacing: calc(-0.8 * var(--u)); }
+  .pp-sub20 { font-size: calc(17 * var(--u)); line-height: 1.5; }
+  .pp-sub16 { font-size: calc(15 * var(--u)); line-height: 1.6; }
+
+  /* the deck becomes a list (two up on tablet), each card squared up, its pattern kept at its drawn size in the top-right corner */
+  .fan-row { flex-direction: column; align-items: stretch; gap: calc(24 * var(--u)); }
+  .fan-intro { width: auto; }
+  .fan { width: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: calc(16 * var(--u)); }
+  .fan-c { position: relative; left: auto; top: auto; z-index: auto; rotate: 0deg; width: auto; height: auto; min-height: calc(var(--h) * var(--u)); gap: calc(40 * var(--u)); }
+  .fan-pat { left: auto; right: -1px; }
+  .fan-p { font-size: calc(15 * var(--u)); line-height: 1.5; }
+  /* entrance: each card is dealt in at its Figma angle and straightens as it lands (fan-in-m) */
+  .m [data-r="fan"]:not(.in) { opacity: 1; }
+  .m [data-r="fan"]:not(.in) .fan-c { translate: 0 calc(40 * var(--u)); rotate: var(--r); opacity: 0; }
+  .m [data-r="fan"].in { animation: none; }
+  .m [data-r="fan"].in .fan-c { animation: fan-in-m 0.9s var(--ease-land) calc(var(--i) * 0.12s) backwards; }
+
+  /* the shader cards stack in reading order (01–04) */
+  .b2 { flex-direction: column; align-items: stretch; gap: calc(16 * var(--u)); }
+  .b2-col { display: contents; }
+  .b2-c { order: var(--i); gap: calc(56 * var(--u)); padding: calc(24 * var(--u)); }
+  .b2-t { font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
+  .b2-p { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
+
+  /* the triangles sit near the right edge rather than where the 1400 frame would put them */
+  .rings-band { left: calc(85% - 683.55 * var(--u)); }
+  .rings-close { left: calc(85% - 530.24 * var(--u)); }
+
+  .pp-collections .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .fan, .pp-collections .steps { grid-template-columns: 1fr; }
+}

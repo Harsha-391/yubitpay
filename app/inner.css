@@ -29,6 +29,14 @@
 .api .code-note { line-height: calc(24 * var(--u)); }
 .api .tab[aria-current] { color: var(--lime); font-weight: 600; }
 .api-resp { flex: 1 0 0; min-width: 0; white-space: pre-wrap; }
+/* ApiCard dv: the developer frames' palette (as the docs page's cards), used by the UPI hero */
+.api.api-dv { background: #091b13; border-color: #35503e; }
+.api-dv :is(.code-head, .code-resp) { background: #142c22; }
+.api-dv .code-tabs { border-bottom-color: #35503e; }
+.api-dv :is(.code-file, .tab, .cream, .code-note) { color: #acbdb0; }
+.api-dv .tab[aria-current] { color: var(--lime); }
+.api-dv .code-body, .api-dv .c13 .lime { color: #f5f8ee; }
+.api-dv .json { color: #d0e6bf; }
 
 /* load sequence (product brief §1, the homepage's grammar): eyebrow → the heading glides in from the right while the
    sub-line drifts in from the left, together → buttons pop, lime first → the preview rises from beneath the hero's edge
@@ -110,6 +118,25 @@
 .ihero[data-load="rise"] .ihero-actions .btn { animation: pop 0.34s var(--spring-pop) 1.6s both; }
 .ihero[data-load="rise"] .ihero-actions .btn + .btn { animation-delay: 1.68s; }
 .ihero[data-load="rise"] .ihero-tags span { animation-delay: calc(1.9s + var(--k, 0) * 70ms); }
+/* load "pop" (thank you): eyebrow → each title line springs up from slightly smaller, one after the other → the sub-line
+   surfaces → buttons pop → tags drop */
+@keyframes ih-pop { from { transform: translateY(30%) scale(0.86); opacity: 0; } }
+.ihero[data-load="pop"] .ih1-l > span { transform-origin: 0 100%; animation: ih-pop 0.8s var(--spring-pop) 0.6s both; }
+.ihero[data-load="pop"] .ih1-l + .ih1-l > span { animation-delay: 0.78s; }
+.ihero[data-load="pop"] .ihero-sub { animation: surface 0.8s var(--ease-soft) 1.2s both; }
+.ihero[data-load="pop"] .ihero-actions .btn { animation: pop 0.34s var(--spring-pop) 1.45s both; }
+.ihero[data-load="pop"] .ihero-actions .btn + .btn { animation-delay: 1.53s; }
+.ihero[data-load="pop"] .ihero-tags span { animation-delay: calc(1.75s + var(--k, 0) * 70ms); }
+
+/* load "tilt" (maintenance): eyebrow → each title line swings level from a slight tilt, like a gate settling → the
+   sub-line surfaces → buttons pop */
+@keyframes ih-tilt { from { transform: translateY(40%) rotate(-5deg); opacity: 0; } }
+.ihero[data-load="tilt"] .ih1-l > span { transform-origin: 0 100%; animation: ih-tilt 1s var(--ease) 0.6s both; }
+.ihero[data-load="tilt"] .ih1-l + .ih1-l > span { animation-delay: 0.8s; }
+.ihero[data-load="tilt"] .ihero-sub { animation: surface 0.8s var(--ease-soft) 1.3s both; }
+.ihero[data-load="tilt"] .ihero-actions .btn { animation: pop 0.34s var(--spring-pop) 1.55s both; }
+.ihero[data-load="tilt"] .ihero-actions .btn + .btn { animation-delay: 1.63s; }
+
 /* the contact frames: description capped at 720, hero padding 64 / 72 */
 .ihero[data-load="zoom"] .ihero-sub, .ihero[data-load="rise"] .ihero-sub { max-width: calc(720 * var(--u)); }
 @media (min-width: 1100px) { .ihero:is([data-load="zoom"], [data-load="rise"]) .ihero-in { padding-block: calc(64 * var(--u)) calc(72 * var(--u)); } }
@@ -218,6 +245,7 @@ select.p2-input:invalid { color: var(--muted); } /* the placeholder option */
 .deck-sec { position: relative; background: var(--cream); }
 .steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: calc(20 * var(--u)); }
 .step-c { position: relative; display: flex; flex-direction: column; gap: calc(14 * var(--u)); padding: calc(24 * var(--u)); background: var(--white); border: 1px solid var(--cream); border-radius: calc(16 * var(--u)); }
+.step-in { display: contents; } /* a frame of its own only where a page draws one (Collections, products.css) */
 .step-no { font-size: calc(13 * var(--u)); line-height: normal; color: var(--deep); }
 .step-arrow { display: inline-block; }
 .m .step-c { will-change: transform; }
@@ -261,17 +289,22 @@ select.p2-input:invalid { color: var(--muted); } /* the placeholder option */
 .m [data-r="slab"] .tri-wrap { opacity: 0; transition: opacity 1.4s ease 0.6s; }
 .m [data-r="slab"].in .tri-wrap { opacity: 1; }
 
-/* §5 the plan: one card, complete, slides up from below the section with a heavy settle; a single shimmer once it rests;
-   a hovered row lights from beneath while the others dim; Get Started springs as the card lands and on hover. */
+/* §5 the plan: complete, it slides up from below the section with a heavy settle (the buttons a beat behind); a single shimmer
+   crosses each table once it rests; a hovered row lights from beneath while the others dim; Get Started springs as it lands and
+   on hover. Figma draws no card around the plan: name, line, tables and note sit on the section, then the two buttons, stacked. */
 .plan-sec { overflow: clip; }
-.plan { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: calc(24 * var(--u)); padding: calc(32 * var(--u)); background: var(--white); border: 1px solid var(--cream); border-radius: calc(28 * var(--u)); box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(12, 32, 23, 0.08); }
-.plan-cta { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); }
+.plan-wrap { display: flex; flex-direction: column; gap: calc(32 * var(--u)); }
+.plan { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+.plan-cta { display: flex; flex-direction: column; align-items: flex-start; gap: calc(32 * var(--u)); }
 .plan-go { display: inline-flex; }
-.plan::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, rgba(192, 244, 118, 0.18) 56%, transparent 68%); transform: translateX(-110%); }
+.plan .ptable { position: relative; }
+.plan .ptable::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, rgba(192, 244, 118, 0.18) 56%, transparent 68%); transform: translateX(-110%); }
 .m [data-r="plan"] { opacity: 1; transform: none; }
-.m [data-r="plan"] .plan { transform: translateY(70vh); transition: transform 1.45s var(--ease-land); }
-.m [data-r="plan"].in .plan { transform: none; }
-.m [data-r="plan"].in .plan::after { animation: shimmer 1.3s ease-in-out 1.35s both; }
+.m [data-r="plan"] > * { transform: translateY(70vh); transition: transform 1.45s var(--ease-land); }
+.m [data-r="plan"] > .plan-cta { transition-delay: 0.08s; }
+.m [data-r="plan"].in > * { transform: none; }
+.m [data-r="plan"].in .ptable::before { animation: shimmer 1.3s ease-in-out 1.35s both; }
+.m [data-r="plan"].in .ptable + .ptable::before { animation-delay: 1.5s; }
 .m [data-r="plan"].in .plan-go .btn { animation: pop-nudge 0.55s var(--spring-pop) 1.55s both; }
 @keyframes shimmer { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
 @keyframes pop-nudge { from { transform: scale(0.9); } }

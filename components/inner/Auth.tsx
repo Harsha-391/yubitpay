@@ -38,7 +38,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-// "© 2026 Yubit Pay · Privacy Policy · Terms of Use" (Terms has no frame, so it stays text).
+// "© 2026 Yubit Pay · Privacy Policy · Terms of Use"
 export function AuthLegal() {
-  return <p className="au-legal">© 2026 Yubit Pay · <Link href="/privacy">Privacy Policy</Link> · Terms of Use</p>;
+  return <p className="au-legal">© 2026 Yubit Pay · <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms of Use</Link></p>;
 }

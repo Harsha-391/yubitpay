@@ -35,11 +35,17 @@ Pattern IDs (L, G, H) refer to `docs/motion-patterns.md`.
 | `/dashboard/settings` | `144:3858` | `293:11143` / `293:11304` |
 | dashboard empty state | `144:3360` | `293:10855` / `293:10994` |
 
-### In Figma only as empty placeholders: not buildable
-Terms, Refund, Not Found, Maintenance, Thank You and "States" exist only as "Building …" frames on the drafts page (three grey rectangles each, no content). They are not built. The footer's "Terms of service" link has nowhere to go.
+### In Figma only as empty placeholders
+Terms, Refund, Not Found, Maintenance, Thank You and "States" exist only as "Building …" frames on the drafts page (three grey rectangles each, no content). Asked 2026-11-30: **404 and Terms are built without a Figma design** (404: the inner hero with nav and footer, `app/not-found.tsx`; `/terms`: the Privacy draft layout, now shared as `components/inner/Legal.tsx`, with bracketed draft text). The footer's "Terms of service" and the auth pages' "Terms of Use" link to it. Then (asked again the same day) the rest, also without a Figma design:
+- `/refund`: the same legal-draft layout with bracketed draft text; a "Refund policy" link was added to the footer's legal row (Figma's footer has only Privacy and Terms).
+- `/thank-you`: where sign-up lands (sign-up → thank you → `/dashboard/payouts/first`). The contact-success page's shape, filled with Figma's own copy: the sign-up confirmation and the first-time workspace's three steps. Hero load `pop`.
+- `/maintenance`: the screen to serve during downtime, outside `(site)` (brand instead of the nav), with a `[MAINTENANCE WINDOW TO BE CONFIRMED]` placeholder. Hero load `tilt`. Nothing links to it.
+- "Building States" is an empty sheet, not a page, so nothing was built for it.
+
+Confirmed by the user (2026-11-30): keep `/thank-you` as sign-up's landing page and the footer's "Refund policy" link.
 
 ### Decisions so far
-- **Scope (answered):** website only. The seven dashboard frames are not built.
+- **Scope (answered):** website only at first; on 2026-11-30 the dashboard was added (section "Dashboard" below). Questions 1–16 keep their built defaults.
 - **Defaults taken where there was no answer** (say so if any is wrong): the newer mobile set; each route shows the nav its own Figma frame shows; pricing is built word for word; links with no Figma frame stay `#`; the two "your decision" audit lists are left as they are.
 - **Menu entries:** Figma shows the nav chevrons but no open menu, so the dropdown and phone-menu entries are the Figma page names (`lib/ia.ts`).
 - **Assets:** icons and images are exported from Figma page by page, in the commit that builds the page, not all up front.
@@ -57,7 +63,10 @@ Terms, Refund, Not Found, Maintenance, Thank You and "States" exist only as "Bui
 10. **Designer notes in the copy:** several frames carry notes that read like specimen labels, built word for word: "Shared detail template for Marketplace, Lending, Collections and Online Gaming…" (marketplace), "All tab contents are shown below…" (pricing), "Focused search · Static visual state · No live search" and "All four language samples are expanded below for review…" (docs), "Focused field · Example email placeholder", "STATIC SUBMISSION EXAMPLES" and "This mockup has not created a real account" (sandbox), the whole "One identity. Across every workflow." section on About, the contact placeholders ("Example contact placeholder · not a confirmed address", "Illustrative address only…"), the privacy draft notes and "Sticky TOC pattern / Static design · focus shown", the login "STATIC REVIEW · …" line, and sign-up's whole specimen sheet with its "Consistency check —" paragraph. Keep or drop?
 11. **Link targets taken without a Figma target:** "Discuss marketplace / lending / collections / online gaming" and "Contact sales" → `/contact` (as the footer's "Talk to sales"); the sandbox resources → the docs page's sections (`#authentication`, `#webhook-events`, `#errors-and-retries`). Left `#`: "Explore the stacks", "Open sandbox workspace", the docs sidebar guides other than Getting Started and Sandbox.
 12. **Forms:** Figma calls them static ("it does not send data"), so they validate and show the confirmation in the page and send nothing. Where should real submissions go?
-13. **Payouts hero:** the Figma frame no longer has the "PAYOUTS API" eyebrow or the tags line (node `144:11913` is gone); the built page still shows both.
+13. **Payouts hero:** done (2026-11-27). The redrawn frame has no "PAYOUTS API" eyebrow or tags line, and neither does the page.
+14. **Collections / UPI CTA band triangle:** those two frames draw their band with no triangle; the built bands keep the PDF's cursor-following lime triangle. Payouts now has Figma's own triangle (the concentric shader). Keep the PDF triangle on Collections and UPI, drop it, or use the Payouts rings there too?
+15. **Payouts feature cards:** each "Less chasing. More clarity." card carries an up-right arrow, but Figma gives it no destination, so the cards are not links. Where should they go?
+16. **Payouts CTA bands:** both read "Talk to our team" (the CTA component's own label) and link to `/contact`; the other pages' closing bands say "Get Started" → `/signup`. Confirm.
 
 ## Sections and motion, per page
 
@@ -69,17 +78,22 @@ Each first screen gets its own load sequence, listed as "Load". None reuses the 
 
 Motion source: `Yubit Pay Products Pages Motion Direction.pdf` (written for Payouts; the template gives all three pages the same choreography). Its §7–9 are placeholders, so FAQ, closing band and footer keep their motion.
 
+Reworked 2026-11-27 against the current frames. **Payouts** (`144:11886`) has been redrawn: a fanned deck of patterned cards, four shader cards, the site CTA band on a shader triangle mid-page and at the close, and the homepage FAQ (`components/inner/Payouts.tsx`). **Collections** keeps the template on white (`#f9faf4`, copy `#2e5c40`) with each step a lime card inside a dark one. **UPI** keeps it in the developer frames' palette (`.p2`), with deep step cards (`#1c382a`, `#d4deca` rule) and the darker docs code card in the hero. All three: pricing has no card around it (the build had one) and its two buttons stack; secondary buttons are a `--deep` outline on Payouts and lime elsewhere. Page styles: `app/(site)/products/products.css`.
+
+Figma's shader fills (WebGPU) and the deck's vector dot patterns are rendered once by `scripts/bake-shaders.mjs` (Figma's own shader modules in headless Chromium, exact parameters) and shipped as lazy AVIF/WebP, 2–16 KB each. The triangles are baked 700 px wider than the frame on each side so wide screens get rings to the edge. No canvas or WebGL at runtime.
+
 | Section | Payouts | Collections | UPI | Motion (PDF §) |
 |---|---|---|---|---|
-| Inner page hero | `144:11890` | `144:11468` | `144:11087` | §1 **Load:** nav drops → flutes rain → eyebrow → heading glides in from the right while the sub-line drifts in from the left, together → buttons pop, lime first → API card rises from beneath the hero's edge (slowest) → mono tags drop |
-| Process (4 steps) | `144:11922` | `144:11500` | `144:11119` | §2 a held deck (edges peeking, soft shadow, slight tilt). Scroll deals the top card to its slot, then the next, each tilting on departure and settling flat; scrubbed both ways. Pinned on desktop; on phones and tablets the deck sits on the first slot and deals as the list scrolls by |
-| Feature panels (2×2) | `144:11944` | `144:11521` | `144:11140` | §3 bento: left column lowered from above the section, right column rises from below, one clock, landing together; then heading → copy surface |
-| Dark CTA band | `144:11963` | `144:11540` | `144:11159` | §4 arrives as one object (drift + fade), then headline → sub-line → buttons. A lime gradient triangle follows the cursor with heavy lag (turns, tilts, its gradient's bright end leans toward the cursor, brightens with proximity); a hovered button blooms and lights the triangle. Static on touch |
-| Pricing table | `144:11971` | `144:11548` | `144:11167` | §5 one plan card slides up from below the section, already complete, heavy settle; one shimmer when it rests; a hovered row lights from beneath while the others dim; Get Started springs as it lands and on hover |
+| Inner page hero | `144:11890` (no eyebrow, no tags) | `144:11468` | `144:11087` | §1 **Load:** nav drops → flutes rain → eyebrow → heading glides in from the right while the sub-line drifts in from the left, together → buttons pop, lime first → API card rises from beneath the hero's edge (slowest) → mono tags drop |
+| Process (4 steps) | `144:11922`: intro left, the fanned deck `483:5702` right | `144:11500` | `144:11119` | §2 Payouts: the deck rises as one, squared up under 01, then 02–04 are dealt out to the right, each turning to its Figma angle as it lands; then the dot patterns surface. Hovering, focusing or tapping a card brings it to the front, straight and lifted (the ones behind are mostly covered). Phones/tablets: a list (2-up on tablet), each card dealt in at its angle and straightening. Collections and UPI: a held deck that scroll deals out to its slots, scrubbed both ways, pinned on desktop |
+| Feature cards | `506:1715`: two columns, the right 78 lower; dark cards under baked noise, "01 / 04" and an arrow | `144:11521` | `144:11140` | §3 left column lowered from above the section, right column rises from below, one clock, landing together; then each card's top row → copy surface. Payouts hover: the noise drifts closer, the arrow leans out |
+| CTA band | `462:1652`: the site CTA band (at Figma's 0.92) on the concentric shader triangle | `144:11540` | `144:11159` | §4 Payouts: the band's own entrance, the rings settle inward, then drift toward the cursor with a heavy lag (translate only; still on touch). Collections and UPI: the band arrives as one object, then headline → sub-line → buttons; the PDF's lime triangle follows the cursor |
+| Pricing | `144:11971` | `144:11548` | `144:11167` | §5 slides up from below the section whole, the stacked buttons a beat behind; one shimmer across each table when it rests; a hovered row lights from beneath while the others dim; Get Started springs as it lands and on hover |
 | Connected products (2 cards) | `144:12019` | `144:11577` | `144:11196` | §6 a beat of empty slots, then each card is thrown from the opposite screen edge on an arc; the arcs cross mid-screen; slight overshoot and settle; key figure → detail → label last |
-| FAQ | `144:12026` | `144:11584` | `144:11203` | Heading H6; items use the L4 disclosure, one open at a time |
+| FAQ | `364:8370` (the homepage FAQ, no eyebrow) | `144:11584` | `144:11203` | Heading H6; items use the L4 disclosure, one open at a time |
+| Closing | `464:1674`: the CTA band on its own triangle, which runs on behind the footer | shared | shared | the band's own motion; the rings settle in and drift like the mid-page ones |
 
-PDF vs Figma: the PDF calls Payouts the right-hand card and Collections the left-hand one; the Figma Payouts frame draws Payouts first (left). The Figma order is kept; each card still launches from the opposite edge, so the arcs cross as described. The CTA triangle is drawn from the PDF: Figma has none (checked 2026-11-26: `144:11963` is gone, `144:11540` and `144:11159` hold only the intro and two buttons).
+PDF vs Figma: the PDF calls Payouts the right-hand card and Collections the left-hand one; the Figma Payouts frame draws Payouts first (left). The Figma order is kept; each card still launches from the opposite edge, so the arcs cross as described. The CTA triangle: Payouts now draws it (the concentric shader); Collections and UPI still have none, and keep the PDF's (question 14).
 
 ### `/use-cases` (`144:10678`)
 
@@ -191,9 +205,29 @@ Built, outside the `(site)` group (no nav or footer), in the `.p2` palette, with
 | Form region (right) | `144:7436` / `144:7670` | its blocks surface in order once the panel has landed (H3) |
 | Specimen sheet (sign-up) | `144:7705` | heading lines rise; the four input states are dealt (H10); the three submission states surface |
 
-### Dashboard (pending question 1)
+### Dashboard (built 2026-11-30)
 
-Frames listed in the route table. Structure in each: sidebar (workspace switcher, navigation group, sandbox guide), workspace top bar, main content. No motion plan until it is confirmed in scope.
+`app/dashboard/` (outside `(site)`: no marketing nav or footer), shell in `layout.tsx` + `components/inner/DashNav.tsx`, styles in `dashboard.css` (`.p2` palette plus the frames' dark greens), sample data in `lib/dashboard.ts`. Desktop: the dark sidebar. Tablet: a dark bar over an icon rail. Phone: the dark bar and workspace row, then the three-tab bar (`293:13055`); ≡ opens the full sidebar as a sheet. Ledgers are real tables that become Figma's "Payout card" on phones. Load: the shell is there from the first frame; each block surfaces in order. Nothing is sent anywhere: every form validates in the browser and shows its outcome in the page.
+
+| Route | Frame | Built, with interaction |
+|---|---|---|
+| `/dashboard` | `144:7117` | metrics, success-rate ring (inline SVG), attention card, ledger. "New payout" / "Create virtual account" open the flows below |
+| `/dashboard/payouts` | `144:6480` | search, mode and status filter the six rows (empty result: the VA specimen's empty state); "Export payouts" downloads the rows as CSV |
+| `/dashboard/payouts/first` | `144:3360` "Empty State" | the first-time workspace; "Get Started" and "New payout" open the payout flow |
+| `/dashboard/virtual-accounts` | `144:5910` | rows select the customer for the detail card; search/status filter; "Create account" adds the new account to the list (kept for the browser session) and selects it |
+| `/dashboard/upi` | `144:5133` | search filters the IDs; copy buttons copy and raise the drawn "Sample UPI ID copied" notice; "Download QR" saves the illustrative SVG; the create form validates |
+| `/dashboard/transactions` | `144:4525` | filters drive the ledger, the totals card and the report; "Generate sample CSV" shows the drawn "report is ready" state, whose button downloads it |
+| `/dashboard/settings` | `144:3858` | section chips jump; Reveal/Hide key; "Regenerate key" opens the drawn confirmation (checkbox required); Save/Test endpoint show the drawn notices |
+
+Flows from the specimen sheets: "New payout" → "Review payout" → success toast (`144:5440`); "Create virtual account" → duplicate-ID error / confirmation (`144:5334`).
+
+Decisions taken without asking (say if any is wrong):
+17. **Sidebar:** Overview, Payouts and Virtual Accounts draw three destinations; the later four frames draw six. All pages use the six.
+18. **Specimens are wired, not drawn:** the specimen sheets and the in-page "STATIC …" specimen columns (Settings, Transactions, UPI) became the live states of their controls; their labels, the "Consistency check" / "Dataset reconciliation" notes and the loading skeletons (VA, first payout) are not shown.
+19. **Copy adjusted where the flow made it untrue:** the VA confirmation notice keeps "Not usable bank details." (drops "the list shows the pre-creation state"); the review notice and "After sample debit" follow the entered amount; the report notice says how many rows the CSV holds; the save notice reads "Endpoint saved". Copy with no Figma source: payout field errors, "No matching payouts." (from the VA empty state), the UPI search and create-form messages.
+20. **Sample data with no Figma source:** Mira Studio's ₹36,000 receipt is `col_210 · IMPS · 11:40 IST` (the reconciliation note names it, Figma never draws it).
+21. **Link targets:** "Review exceptions" → transactions; "Support" and "Request live onboarding" → `/contact`; guides → docs, settings webhooks, sandbox. "View details" (phone payout cards) is `#`. Sign-in now opens `/dashboard` and sign-up `/thank-you`, 1.2 s after their success message.
+22. **Tablet top bar:** the Overview tablet frame shows a bell; the build shows the ≡ menu on tablet and phone (the bell has no design). The environment toggle shows Sandbox only; Live has no state to switch to.
 
 ## Mobile disagreements
 
