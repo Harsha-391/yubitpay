@@ -93,7 +93,7 @@ export function Faq({ eyebrow = true }: { eyebrow?: boolean }) {
 // Closing CTA band (Figma component "Home / CTA Band"): the last section of most pages.
 // `className` + `children`: a backdrop behind the band — the concentric triangle that runs on behind the footer (Figma
 // "Frame 84", 464:1674 on Payouts, 391:1721 for the homepage) or Payouts' mid-page one.
-export function CtaBand({ label = "Talk to our team", href = "#", className, children }: { label?: string; href?: string; className?: string; children?: React.ReactNode }) {
+export function CtaBand({ label = "Talk to our team", href = "#", className, children, h, sub }: { label?: string; href?: string; className?: string; children?: React.ReactNode; h?: string; sub?: string }) {
   return (
     <div className={className ? `closing ${className}` : "closing"} data-tone="dark">
       {children}
@@ -102,8 +102,8 @@ export function CtaBand({ label = "Talk to our team", href = "#", className, chi
           <Icon n="conversion-glow" w={600} className="cta-glow" />
           <div className="cta-copy">
             <p className="eyebrow">BUILD WHAT’S NEXT</p>
-            <h2 className="cta-h" data-r="blur">Big ideas deserve<br />a better foundation.</h2>
-            <p className="cta-p">Let’s build your next financial experience, together.</p>
+            <h2 className="cta-h" data-r="blur">{h ?? <>Big ideas deserve<br />a better foundation.</>}</h2>
+            <p className="cta-p">{sub ?? "Let’s build your next financial experience, together."}</p>
           </div>
           <div className="cta-actions">
             <Link className="btn btn-lime btn-cta" href={href} data-r="pop" data-magnet>

@@ -22,7 +22,7 @@
 .au-h { font-weight: 600; font-size: calc(46 * var(--u)); line-height: 1.12; letter-spacing: calc(-1.2 * var(--u)); color: var(--ink); }
 .au-f { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
 .au-f .p2-input { padding: calc(14 * var(--u)) calc(16 * var(--u)); }
-.au-f .btn-lime { width: 100%; }
+.au-f .btn-lime { width: 100%; justify-content: center; gap: calc(12 * var(--u)); }
 .au-f .btn-lime:disabled { cursor: progress; }
 .au-prefs { display: flex; flex-wrap: wrap; align-items: center; gap: calc(16 * var(--u)); }
 /* Figma "Consent checkbox": a 20px box in a 44px touch target, the label in ink */

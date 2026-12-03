@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { StaticForm } from "@/components/inner/StaticForm";
 import { Reveal } from "@/lib/motion/Reveal";
@@ -89,14 +90,7 @@ export default function Page() {
         </div>
       </section>
 
-      <div className="ct-wrap">
-        <Band h="Prefer to start with the APIs?" sub="Explore the sandbox, connect your first workflow and bring your questions to the conversation.">
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={DOCS} kind="edge">Read the docs</Btn>
-        </Band>
-      </div>
-
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand h="Prefer to start with the APIs?" sub="Explore the sandbox, connect your first workflow and bring your questions to the conversation." label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

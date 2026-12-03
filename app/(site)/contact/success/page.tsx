@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/Sections";
+import { Rings } from "@/components/inner/Payouts";
 import { Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
@@ -50,7 +51,7 @@ export default function Page() {
         </div>
       </section>
 
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

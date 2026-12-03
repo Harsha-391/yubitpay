@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, InnerHero, Intro, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
 import { ROUTES } from "@/lib/ia";
@@ -94,14 +95,11 @@ export default function Page() {
       <div className="uc-stack" data-stack>
         <UseCase c={CASES[0]} />
         <UseCase c={CASES[1]} />
-        <Band h="Your use case doesn’t fit a box? Good." sub="Start in the sandbox. Bring your team and your use case; we’ll help you plan the path to live access.">
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={ROUTES.contact} kind="edge">Contact sales</Btn>
-        </Band>
+        <CtaBand className="tri-band" h="Your use case doesn’t fit a box? Good." sub="Start in the sandbox. Bring your team and your use case; we’ll help you plan the path to live access." label="Get Started" href={START}><Rings k="band" /></CtaBand>
         <UseCase c={CASES[2]} />
         <UseCase c={CASES[3]} />
       </div>
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

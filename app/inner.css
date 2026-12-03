@@ -6,7 +6,7 @@
 .nav .brand { color: inherit; }
 /* both variants of the bar are in the shared layout's markup; the page decides which shows (inner pages are <main class="inner">) */
 :root:not(:has(main.inner)) .on-inner, :root:has(main.inner) .on-home { display: none; }
-@media (min-width: 1100px) { :root:has(main.inner) .nav:not(.is-mini) { padding-block: calc(26 * var(--u)); } }
+@media (min-width: 1100px) { :root:has(main.inner) .nav { padding-block: calc(26 * var(--u)); } }
 
 /* ------------------------------------------------------------------ hero */
 .ihero { position: relative; overflow: clip; background: var(--darkest); color: var(--white); padding-top: calc(104 * var(--u)); }

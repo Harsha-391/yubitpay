@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/Sections";
-import { ApiCard, Band, Btn, DOCS, InnerHero, Intro, ProductCard, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { ApiCard, Btn, DOCS, InnerHero, Intro, ProductCard, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
 import { ROUTES } from "@/lib/ia";
@@ -42,7 +43,7 @@ export default function Page() {
   return (
     <main className="inner">
       <InnerHero
-        load="lines" eyebrow="USE CASE / MARKETPLACE" lines={["Connect the order.", "Complete the money flow."]}
+        load="lines" tags={false} eyebrow="USE CASE / MARKETPLACE" lines={["Connect the order.", "Complete the money flow."]}
         sub="Help buyers pay and sellers get paid. Keep incoming funds, settlements and exceptions connected to a single order reference."
         actions={<><Btn href={START}>Get Started</Btn><Btn href={DOCS} kind="edge">Read the docs</Btn></>}
       />
@@ -88,10 +89,7 @@ export default function Page() {
       </section>
 
       <div className="mk-wrap">
-        <Band h="Build around your marketplace, not around the plumbing." sub={BAND_SUB}>
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={ROUTES.contact} kind="edge">Contact sales</Btn>
-        </Band>
+        <CtaBand className="tri-band" h="Build around your marketplace, not around the plumbing." sub={BAND_SUB} label="Get Started" href={START}><Rings k="band" /></CtaBand>
       </div>
 
       <section className="isec uc" data-tone="light" aria-label="Clearer handoffs. Traceable decisions.">
@@ -121,7 +119,7 @@ export default function Page() {
         </div>
       </section>
 
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

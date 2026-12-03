@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
 import artAvif from "@/assets/img/about-sculpture-1216.avif";
@@ -76,10 +77,7 @@ export default function Page() {
       </section>
 
       <div className="ab-wrap">
-        <Band h="Build your next financial experience with us." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access.">
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={DOCS} kind="edge">Read the docs</Btn>
-        </Band>
+        <CtaBand className="tri-band" h="Build your next financial experience with us." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access." label="Get Started" href={START}><Rings k="band" /></CtaBand>
       </div>
 
       <section className="isec p2-sec" data-tone="light" aria-label="Built for both sides of the handoff.">
@@ -131,7 +129,7 @@ export default function Page() {
         <p className="p2-p14" data-r="up">Home components reused: navbar, primary and secondary buttons, FAQ, CTA band, footer, code block and brand. Forest, lime and ivory; DM Sans and IBM Plex Mono; the same borders, radii and section rhythm. New patterns: documentation navigation, search, language review panels and sandbox form fields. All states are static, with no prototype wiring.</p>
       </section>
 
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

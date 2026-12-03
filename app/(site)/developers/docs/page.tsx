@@ -3,7 +3,8 @@ import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, DOCS, InnerHero, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, DOCS, InnerHero, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
 import "./docs.css";
@@ -183,14 +184,7 @@ export default function Page() {
         </div>
       </section>
 
-      <div className="dv-wrap">
-        <Band h="Your next integration starts here." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access.">
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={DOCS} kind="edge">Read the docs</Btn>
-        </Band>
-      </div>
-
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand h="Your next integration starts here." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access." label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

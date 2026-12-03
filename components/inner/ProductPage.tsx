@@ -1,9 +1,9 @@
 import { CtaBand, Faq } from "@/components/Sections";
 import { ROUTES } from "@/lib/ia";
 import { Reveal } from "@/lib/motion/Reveal";
-import { BAND_SUB, PRICING_NOTE, type Product } from "@/lib/products";
+import { PRICING_NOTE, type Product } from "@/lib/products";
 import { PageMotion } from "./PageMotion";
-import { ApiCard, Band, Btn, DOCS, InnerHero, Intro, PriceTable, ProductCard, START } from "./Parts";
+import { ApiCard, Btn, DOCS, InnerHero, Intro, PriceTable, ProductCard, START } from "./Parts";
 import { Bento, Fan, Rings } from "./Payouts";
 
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
@@ -23,7 +23,7 @@ export function ProductPage({ p }: { p: Product }) {
   const actions = <><Btn href={START}>Get Started</Btn><Btn href={DOCS} kind={p.outline}>Read the docs</Btn></>;
   return (
     <main className={`inner pp-${p.title.toLowerCase()}${upi ? " p2" : ""}`}>
-      <InnerHero eyebrow={p.hero.eyebrow} tags={!!p.hero.eyebrow} lines={p.hero.lines} sub={p.hero.sub} actions={actions}>
+      <InnerHero eyebrow={p.hero.eyebrow} lines={p.hero.lines} sub={p.hero.sub} actions={actions}>
         <ApiCard request={p.hero.request} body={p.hero.body} response={p.hero.response} dv={upi} />
       </InnerHero>
 
@@ -63,9 +63,8 @@ export function ProductPage({ p }: { p: Product }) {
         </section>
       )}
 
-      {pay
-        ? <CtaBand href={ROUTES.contact} className="tri-band"><Rings k="band" /></CtaBand>
-        : <Band h={p.band.h} sub={BAND_SUB}><Btn href={START}>Get Started</Btn><Btn href={DOCS} kind={p.outline}>Read the docs</Btn></Band>}
+      {/* the same triangle CTA on every product page (designers' change, 2026-12-03) */}
+      <CtaBand href={ROUTES.contact} className="tri-band"><Rings k="band" /></CtaBand>
 
       {/* §5: the pricing slides up from below the section as one piece, already complete; a shimmer crosses each table once it
           rests; rows light on hover. Figma draws no card around it, and stacks the two buttons. */}
@@ -97,9 +96,7 @@ export function ProductPage({ p }: { p: Product }) {
       {/* the homepage FAQ (designers' change list, 2026-11-30); Payouts' frame draws it without the eyebrow */}
       <Faq eyebrow={!pay} />
 
-      {pay
-        ? <CtaBand href={ROUTES.contact} className="tri-close"><Rings k="close" /></CtaBand>
-        : <CtaBand label="Get Started" href={START} />}
+      <CtaBand href={ROUTES.contact} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

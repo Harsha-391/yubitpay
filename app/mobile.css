@@ -17,7 +17,6 @@
     z-index: 1;
     padding: calc(env(safe-area-inset-top) + 10 * var(--u)) max(var(--gut), env(safe-area-inset-right)) calc(10 * var(--u)) max(var(--gut), env(safe-area-inset-left));
   }
-  .nav.is-mini { padding-block: calc(env(safe-area-inset-top) + 6 * var(--u)) calc(6 * var(--u)); }
   .nav-links, .nav-login { display: none; }
   .nav-actions { gap: calc(8 * var(--u)); }
   .nav-actions .btn { height: var(--tap); padding: 0 calc(16 * var(--u)); gap: calc(10 * var(--u)); font-size: calc(14 * var(--u)); }

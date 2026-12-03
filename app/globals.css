@@ -61,6 +61,7 @@ h1, h2, h3 { font: inherit; }
 .nav-burger, .sheet { display: none; } /* phone/tablet menu (mobile.css) */
 
 /* desktop dropdowns: glass panel, height + opacity reveal, links stagger in. Without JS they open on hover / focus */
+.nav-links { position: relative; z-index: 1; } /* the dropdown panels paint above .nav-progress (the line along the bar's bottom edge) */
 .nav-group { position: relative; }
 .nav-item { position: relative; }
 .nav-item svg { transition: rotate 0.35s var(--ease); }

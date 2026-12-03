@@ -173,8 +173,7 @@ main:has(.tri-close) + .closing { position: relative; z-index: 1; background: tr
   .cta { isolation: isolate; }
 }
 
-/* nav: shrinks after the first scroll, flips to a light skin over light surfaces */
-.nav.is-mini { padding-block: calc(8 * var(--u)); }
+/* nav: keeps its height while scrolling (no shrink); flips to a light skin over light surfaces */
 .nav[data-tone="light"] { background: rgba(249, 250, 244, 0.72); color: var(--darkest); }
 .nav[data-tone="light"] .nav-actions > a:not(.btn) { color: var(--darkest); }
 

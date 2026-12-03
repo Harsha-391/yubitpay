@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/Accordion";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, InnerHero, Intro, PriceTable, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { Reveal } from "@/lib/motion/Reveal";
 import { ROUTES } from "@/lib/ia";
 import { BAND_SUB, PRICING_NOTE, type Table } from "@/lib/products";
+import { PricingTabs, type PricingPanel } from "./PricingTabs";
 import "./pricing.css";
 
 export const metadata: Metadata = { title: "Pricing — Yubit Pay" };
@@ -24,30 +26,13 @@ const FAQ = [
   { q: "What happens during onboarding?" },
 ];
 
-const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
-type Id = "payouts" | "collections" | "upi";
-const TABS: [Id, string][] = [["payouts", "Payouts"], ["collections", "Collections"], ["upi", "UPI"]];
 
-// Figma draws each tab's content as its own section, each with the tab list showing that tab selected; the tabs jump between them.
-function Tabs({ on, r }: { on: Id; r: string }) {
-  return (
-    <nav className="pr-tabs" aria-label="Pricing by product" data-r={r}>
-      {TABS.map(([id, t], n) => (
-        <a key={id} className="pr-tab" href={`#pricing-${id}`} aria-current={id === on ? "true" : undefined} style={i(n)}>{t}</a>
-      ))}
-    </nav>
-  );
-}
-function State({ name, sub, children }: { name: string; sub: string; children: React.ReactNode }) {
-  return (
-    <div className="pr-state">
-      <h3 className="ih3 ih3-lg" data-r="up">{name}</h3>
-      <p className="step-d14" data-r="up" style={i(1)}>{sub}</p>
-      {children}
-      <p className="step-d14" data-r="up">{PRICING_NOTE}</p>
-    </div>
-  );
-}
+// One tab list and one panel (PricingTabs): switching a tab swaps only the text below it.
+const PANELS: PricingPanel[] = [
+  { id: "payouts", tab: "Payouts", name: "Payouts", sub: "Illustrative slab structure. Confirm eligible amount limits and banking-hour schedules during onboarding. Pricing fields are not availability guarantees.", note: PRICING_NOTE, table: SLABS, extra: { h: "NEFT & RTGS schedules", table: SCHEDULES } },
+  { id: "collections", tab: "Collections", name: "Collections", sub: OPS_SUB, note: PRICING_NOTE, table: COLLECTIONS },
+  { id: "upi", tab: "UPI", name: "UPI", sub: OPS_SUB, note: PRICING_NOTE, table: UPI },
+];
 
 /*
   /pricing. Hero: the title lines arrive from opposite edges · the Payouts state covers the hero (desktop), its table rows rise
@@ -67,58 +52,27 @@ export default function Page() {
       <section id="pricing-payouts" className="isec uc pr" data-tone="light" aria-label="The details, without the guesswork.">
         <Intro
           eyebrow="ALL THREE PRICING STATES" h="The details, without the guesswork." how="lines"
-          sub="All tab contents are shown below as separate static state panels. Amount slabs and schedules are illustrative; rates remain unconfirmed."
+          sub="Pick a product to see its pricing structure. Amount slabs and schedules are illustrative; rates remain unconfirmed."
         />
         <div className="pr-notice" data-r="up">
           <p className="pr-notice-t">Pricing values awaiting confirmation</p>
           <p className="step-d14">Every rate is intentionally shown as [YOUR PRICING VALUES]. No published price or numeric rate is implied.</p>
         </div>
-        <Tabs on="payouts" r="up" />
-        <State name="Payouts" sub="Illustrative slab structure. Confirm eligible amount limits and banking-hour schedules during onboarding. Pricing fields are not availability guarantees.">
-          <PriceTable t={SLABS} r="rows" />
-          <div className="pr-sched">
-            <h4 className="uc-h3" data-r="up">NEFT &amp; RTGS schedules</h4>
-            <PriceTable t={SCHEDULES} r="rows" />
-          </div>
-        </State>
+        <div className="pr-tabbed" data-r="up">
+          <PricingTabs panels={PANELS} />
+        </div>
       </section>
 
       <div className="pr-wrap">
-        <Band h="More volume? Let’s plan together." sub={BAND_SUB}>
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={ROUTES.contact} kind="edge">Contact sales</Btn>
-        </Band>
+        <CtaBand className="tri-band" h="More volume? Let’s plan together." sub={BAND_SUB} label="Get Started" href={START}><Rings k="band" /></CtaBand>
       </div>
-
-      <section id="pricing-collections" className="isec uc pr" data-tone="light" aria-label="Incoming money, clearly priced.">
-        <Intro eyebrow="TAB STATE / COLLECTIONS" h="Incoming money, clearly priced." how="chars" />
-        <Tabs on="collections" r="drop" />
-        <State name="Collections" sub={OPS_SUB}><PriceTable t={COLLECTIONS} r="right" /></State>
-      </section>
-
-      <section id="pricing-upi" className="isec uc pr" data-tone="light" aria-label="Price every UPI operation.">
-        <Intro eyebrow="TAB STATE / UPI" h="Price every UPI operation." how="sides" />
-        <Tabs on="upi" r="pop" />
-        <State name="UPI" sub={OPS_SUB}><PriceTable t={UPI} r="rows" /></State>
-      </section>
-
-      <section className="isec uc" data-tone="light" aria-label="Your workflow deserves a conversation.">
-        <Intro
-          eyebrow="VOLUME-BASED PRICING" h="Your workflow deserves a conversation." how="lines"
-          sub="Tell us your expected monthly transaction volume, typical amounts and required stacks. We’ll help confirm applicable slabs, schedules, GST and onboarding requirements."
-        />
-        <div className="ihero-actions" data-r="pop" style={i(3)}>
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={ROUTES.contact} kind="edge">Contact sales</Btn>
-        </div>
-      </section>
 
       <section className="isec uc ifaq" data-tone="light" aria-label="Frequently asked questions">
         <Intro eyebrow="A LITTLE MORE CLARITY" h="Good questions. Clear answers." how="chars" />
         <Accordion items={FAQ} />
       </section>
 
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>

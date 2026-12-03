@@ -29,7 +29,7 @@ export function Btn({ href, children, kind = "lime" }: { href: string; children:
    rise   (contact success): the eyebrow check pops → the title rises as one block from beneath the hero edge → sub-line → buttons → tags
    pop    (thank you): eyebrow → each title line springs up from slightly smaller, one after the other → sub-line → buttons → tags
    tilt   (maintenance): eyebrow → each title line swings level from a slight tilt, like a gate settling → sub-line → buttons */
-export function InnerHero({ eyebrow, lines, sub, actions, tags = true, load = "glide", children }: { eyebrow?: string; lines: [string, string]; sub: string; actions?: React.ReactNode; tags?: boolean; load?: "glide" | "sides" | "lines" | "words" | "type" | "drop" | "chars" | "zoom" | "rise" | "pop" | "tilt"; children?: React.ReactNode }) {
+export function InnerHero({ eyebrow, lines, sub, actions, tags = false, load = "glide", children }: { eyebrow?: string; lines: [string, string]; sub: string; actions?: React.ReactNode; tags?: boolean; load?: "glide" | "sides" | "lines" | "words" | "type" | "drop" | "chars" | "zoom" | "rise" | "pop" | "tilt"; children?: React.ReactNode }) {
   let w = 0, c = 0; // word / letter index across both lines, for the stagger
   // letters stay together per word, so a narrow screen wraps between words, never inside one
   const typed = (l: string) => l.split(" ").map((x, n, all) => (

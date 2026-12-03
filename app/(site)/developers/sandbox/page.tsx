@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Accordion } from "@/components/Accordion";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Sections";
-import { Band, Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
+import { Rings } from "@/components/inner/Payouts";
+import { Btn, DOCS, InnerHero, Intro, START } from "@/components/inner/Parts";
 import { PageMotion } from "@/components/inner/PageMotion";
 import { StaticForm } from "@/components/inner/StaticForm";
 import { Reveal } from "@/lib/motion/Reveal";
@@ -144,10 +145,7 @@ export default function Page() {
       </section>
 
       <div className="sb-wrap">
-        <Band h="From a test request to your next release." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access.">
-          <Btn href={START}>Get Started</Btn>
-          <Btn href={DOCS} kind="edge">Read the docs</Btn>
-        </Band>
+        <CtaBand className="tri-band" h="From a test request to your next release." sub="Start in the sandbox. Bring your team and your use case; plan the path to live access." label="Get Started" href={START}><Rings k="band" /></CtaBand>
       </div>
 
       <section className="isec p2-sec ifaq sb-faq" data-tone="light" aria-label="Frequently asked questions">
@@ -155,7 +153,7 @@ export default function Page() {
         <Accordion items={FAQ} />
       </section>
 
-      <CtaBand label="Get Started" href={START} />
+      <CtaBand label="Get Started" href={START} className="tri-close"><Rings k="close" /></CtaBand>
       <Reveal />
       <PageMotion />
     </main>
