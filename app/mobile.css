@@ -65,8 +65,8 @@
   .titles { gap: calc(12 * var(--u)); }
   .h1 { width: auto; font-size: calc(32 * var(--u)); line-height: 1.06; letter-spacing: calc(-0.8 * var(--u)); }
   .sub { white-space: normal; max-width: calc(360 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.5; }
-  .actions { width: 100%; justify-content: center; gap: calc(10 * var(--u)); }
-  .actions .btn { flex: 1 1 0; max-width: calc(220 * var(--u)); justify-content: center; height: max(48px, calc(48 * var(--u))); padding: 0 calc(14 * var(--u)); gap: calc(10 * var(--u)); font-size: calc(15 * var(--u)); }
+  .actions { width: 100%; justify-content: center; flex-wrap: wrap; gap: calc(10 * var(--u)); }
+  .actions .btn { flex: 1 1 calc(150 * var(--u)); min-width: 0; max-width: calc(220 * var(--u)); justify-content: center; height: max(48px, calc(48 * var(--u))); padding: 0 calc(14 * var(--u)); gap: calc(10 * var(--u)); font-size: calc(15 * var(--u)); }
   /* Act III on a narrow screen: the two lines still meet from opposite sides, but from a short distance instead of 50vw off-screen.
      They stay unpainted until their act starts, so their first paint is (almost) full size and on screen: that makes the
      heading the page's Largest Contentful Paint at ~1.2s instead of a small chip seconds later (LCP only counts first paints) */
@@ -228,6 +228,13 @@
   .foot-links { gap: 0; padding-bottom: calc(10 * var(--u)); }
   .foot-links a { display: flex; align-items: center; min-height: var(--tap); }
   .legal { flex-direction: column; align-items: flex-start; }
+}
+
+/* very narrow phones (320–359): buttons stack full width instead of running off the edges */
+@media (max-width: 359px) {
+  .actions .btn { flex-basis: 100%; max-width: none; }
+  .nav-actions .btn { padding: 0 calc(12 * var(--u)); font-size: 13px; }
+  .nav .brand { font-size: 20px; }
 }
 
 /* short phones (SE-class, or any phone with both browser bars showing): the hero drops its principle row so the pinned hero still fits */
