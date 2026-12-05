@@ -159,13 +159,6 @@ h1, h2, h3 { font: inherit; }
 .vline { display: grid; place-items: center; width: 0; height: calc(42 * var(--u)); }
 .vline svg { transform: rotate(90deg); }
 
-/* ray burst: four soft beams from the cube (Act VI) */
-.rays { position: absolute; left: calc(628 * var(--u)); top: calc(205 * var(--u)); width: 0; height: 0; pointer-events: none; }
-.ray { position: absolute; left: 0; top: 0; width: calc(470 * var(--u)); height: calc(5 * var(--u)); margin-top: calc(-2.5 * var(--u)); transform-origin: 0 50%; border-radius: 99px; }
-.ray i { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 50%; opacity: 0;
-  background: linear-gradient(90deg, rgba(192, 244, 118, 0.9), rgba(192, 244, 118, 0.35) 50%, rgba(192, 244, 118, 0));
-  filter: blur(calc(2.5 * var(--u)));
-}
 
 /* -------------------------------------------------------- entrance (Figma motion timeline, 0 → ~5s) */
 @keyframes from-top { from { transform: translateY(calc(var(--from) * var(--u))); } }
@@ -175,7 +168,6 @@ h1, h2, h3 { font: inherit; }
 @keyframes rise { from { transform: translateY(calc(577 * var(--u))); } } /* Figma holds it off-canvas at 577, then lifts from 501 */
 @keyframes slide-x { from { transform: translateX(calc(var(--from) * var(--u))); opacity: 0; } }
 @keyframes drop { from { transform: translateY(calc(-200 * var(--u))); opacity: 0; } 10% { opacity: 1; } }
-@keyframes ray { 0% { transform: scaleX(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes surface { from { transform: translateY(calc(18 * var(--u))); opacity: 0; } } /* Act VII: out of the fog, not a pop */
 
 .nav { --from: -109; animation: from-top 0.4s var(--ease) both; }
@@ -200,10 +192,6 @@ h1, h2, h3 { font: inherit; }
 .p3 { animation-delay: 4.18s; }
 .p4 { animation-delay: 4.27s; }
 .vline { animation-delay: 4.1s; }
-.ray i { animation: ray 2s var(--ease) 3s both; }
-.ray:nth-child(2) i { animation-delay: 3.08s; }
-.ray:nth-child(3) i { animation-delay: 3.16s; }
-.ray:nth-child(4) i { animation-delay: 3.24s; }
 
 /* ----------------------------------------------------- the story: hero → logo triangle → Y → product cards (one pinned scene) */
 .story { position: relative; background: var(--darkest); }
@@ -212,7 +200,7 @@ h1, h2, h3 { font: inherit; }
 .m .story-pin { position: sticky; top: 0; height: 100svh; overflow: clip; transform-origin: 50% 0; will-change: scale; }
 .m .story-pin > .hero { position: absolute; inset: 0 0 auto 0; }
 /* the hero's leaving pieces move every scroll frame: own layers so they composite instead of repainting the hero */
-.m .story-pin .hero :is(.t1, .t2, .sub, .actions, .chip, .conn, .principles, .logo-big, .rays) { will-change: transform, opacity; }
+.m .story-pin .hero :is(.t1, .t2, .sub, .actions, .chip, .conn, .principles, .logo-big) { will-change: transform, opacity; }
 
 .cards { position: relative; height: calc(978 * var(--u)); min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: calc(32 * var(--u)); padding: calc(80 * var(--u)) max(calc(64 * var(--u)), calc((100% - 1400 * var(--u)) / 2 + 64 * var(--u))); overflow: clip; background: var(--tint); }
 .m .cards { position: absolute; inset: 0; height: 100svh; background: none; pointer-events: none; }
@@ -263,6 +251,5 @@ h1, h2, h3 { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .disc, .nav-panel, .nav-menu li, .nav-item svg, .nav-item::after, .tc-chev, .sheet, .sheet-group, .sheet-foot, .nav-burger i { transition: none !important; }
-  .nav, .flutes, .t1, .t2, .sub, .btn-a, .btn-b, .sculpt-wrap, .tri-pop, .conn, .chip, .principle, .vline, .ray i { animation: none !important; }
-  .rays { display: none; }
-}
+  .nav, .flutes, .t1, .t2, .sub, .btn-a, .btn-b, .sculpt-wrap, .tri-pop, .conn, .chip, .principle, .vline { animation: none !important; }
+  }

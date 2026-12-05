@@ -70,14 +70,6 @@ export function Hero() {
           </div>
         ))}
 
-        <div className="rays" aria-hidden="true">
-          {[40, 140, 220, 320].map((deg) => (
-            <div key={deg} className="ray" style={{ transform: `rotate(${deg}deg)` }}>
-              <i />
-            </div>
-          ))}
-        </div>
-
         <div className="abs chip chip-a" style={{ left: px(26), top: px(65), width: px(224), height: px(78) }}>
           <div className="chip-sym"><Icon n="arrow-down-left" w={20} /></div>
           <div className="chip-text"><span className="chip-title">Collect payments</span><span className="chip-sub">UPI · Virtual accounts</span></div>

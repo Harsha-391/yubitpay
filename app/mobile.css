@@ -77,8 +77,6 @@
   .sculpt-wrap { position: relative; grid-column: 1 / -1; }
   .logo-big { position: relative; left: 0; top: 0; margin: 0 auto; width: calc(200 * var(--u)); height: calc(94 * var(--u)); }
   .conn { display: none; } /* the curved connectors only make sense around a centred mark */
-  .rays { left: 50%; top: calc(47 * var(--u)); }
-  .ray { width: calc(220 * var(--u)); }
   .illu .chip { position: relative !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; } /* inline Figma positions */
   .chip { gap: calc(10 * var(--u)); padding: calc(10 * var(--u)); border-radius: calc(16 * var(--u)); }
   .chip-sym { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: calc(10 * var(--u)); }
@@ -244,7 +242,6 @@
   .titles { gap: calc(8 * var(--u)); }
   .h1 { font-size: calc(28 * var(--u)); }
   .logo-big { width: calc(150 * var(--u)); height: calc(70.5 * var(--u)); }
-  .rays { top: calc(35 * var(--u)); }
   .hero .principles { display: none; }
   .intro-p { display: none; }
 }

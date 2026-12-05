@@ -50,7 +50,7 @@ export function StoryMotion() {
     const hero = $<HTMLElement>(".hero", pin);
     const logo = $<HTMLElement>(".logo-big", hero);
     const t1 = $<HTMLElement>(".t1", hero), t2 = $<HTMLElement>(".t2", hero), sub = $<HTMLElement>(".sub", hero);
-    const actions = $<HTMLElement>(".actions", hero), principles = $<HTMLElement>(".principles", hero), rays = $<HTMLElement>(".rays", hero);
+    const actions = $<HTMLElement>(".actions", hero), principles = $<HTMLElement>(".principles", hero);
     const chips = [...hero.querySelectorAll<HTMLElement>(".chip")];
     const conns = [...hero.querySelectorAll<HTMLElement>(".conn")];
     const lines = [0, 1, 2].map((j) => {
@@ -122,7 +122,6 @@ export function StoryMotion() {
       });
       conns.forEach((c) => put(c, "opacity", (1 - e * 1.8).toFixed(3)));
       put(principles, "transform", `translateY(${(e * 140 * u).toFixed(1)}px)`); put(principles, "opacity", (1 - e * 1.5).toFixed(3));
-      put(rays, "opacity", (1 - e * 2).toFixed(3));
       const w = io(seg(S, 0.12 * Vh, 0.5 * Vh));
       put(logo, "opacity", (1 - w).toFixed(3)); put(logo, "transform", `scale(${(1 - 0.08 * w).toFixed(4)})`);
 
