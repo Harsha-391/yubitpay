@@ -65,37 +65,45 @@ export function PageMotion() {
       },
     }));
 
-    // ---- Payouts' queue (desktop): the fan straightens into a row while the heading slides left (--q), then the row glides left
-    //      until its last card is in view (--drift), the heading going on ahead of it, and the bar's mark follows. Not pinned;
-    //      scrubbed both ways. Positions come from the section's padding and widths, never from transformed boxes.
+    // ---- Payouts' queue (desktop), pinned like the landing page's Solutions track: the section is taller than the screen and its
+    //      stage sticks. The heading and card 01 stay where they are. A little scroll opens cards 02–04 backwards into a row to
+    //      the right of 01 (--q), the last one running off the screen's edge; more scroll glides the row forward until the last
+    //      card is in view (--drift), the heading leaving through the left edge; the bar's mark follows (1:1 with scroll, as the landing
+    //      track). Scrubbed both ways. Positions come from the section's padding and widths, never from transformed boxes.
+    //      The deck is drawn at FAN_SCALE of the page unit (products.css `.fan { --u }`).
+    const FAN_SCALE = 1.12, OPEN = 0.35, HOLD = 0.2; // open: screens of scroll to open the fan (a little scroll); hold: a short rest on the last card
     const queues = [...document.querySelectorAll<HTMLElement>(".fan-sec")].map((sec) => ({
       sec, fan: sec.querySelector<HTMLElement>(".fan")!, intro: sec.querySelector<HTMLElement>(".fan-intro")!,
-      bar: sec.querySelector<HTMLElement>(".fan-bar"), mark: sec.querySelector<HTMLElement>(".fan-bar i"), top: 0, shift: 0, over: 0, on: false,
+      pin: sec.querySelector<HTMLElement>(".fan-pin")!, bar: sec.querySelector<HTMLElement>(".fan-bar"), mark: sec.querySelector<HTMLElement>(".fan-bar i"), start: 0, over: 0, out: 0, on: false,
     }));
     if (queues.length) offs.push(scene({
       measure() {
         vh = window.innerHeight; u = unit();
-        const vw = document.documentElement.clientWidth, edge = 48 * u; // the frame's own margin (377:1652)
+        const vw = document.documentElement.clientWidth, fu = u * FAN_SCALE;
         for (const s of queues) {
           s.on = window.innerWidth >= 1100; // the breakpoint where the deck is a fan (products.css)
-          s.top = layoutTop(s.sec);
-          const cs = getComputedStyle(s.sec), left = parseFloat(cs.paddingLeft);
-          const fanLeft = s.sec.clientWidth - parseFloat(cs.paddingRight) - s.fan.offsetWidth; // the row is space-between
-          const rowStart = edge + s.intro.offsetWidth + 40 * u;
-          s.shift = Math.max(0, left - edge);
-          s.over = Math.max(0, rowStart + (4 * 299 + 3 * 20) * u - (vw - edge));
-          put(s.fan, "--qx0", ((rowStart - fanLeft) / u).toFixed(2));
+          const cs = getComputedStyle(s.sec);
+          const fanLeft = s.sec.clientWidth - parseFloat(cs.paddingRight) - s.fan.offsetWidth; // the row is space-between: card 01's place
+          // the row of four starts at card 01's own place; glide until the last card sits at the page margin (the section's own
+          // right padding, mirroring the heading's left one). The heading goes all the way off the screen's left edge.
+          s.over = Math.max(0, fanLeft + (4 * 299 + 3 * 20) * fu - (vw - parseFloat(cs.paddingRight)));
+          s.out = parseFloat(cs.paddingLeft) + s.intro.offsetWidth + 24 * u;
+          // the stage is as tall as the deck; it sticks centred on the screen (--pin-top), for the open + glide + hold scroll
+          s.sec.style.height = ""; put(s.pin, "--pin-top", "0px");
+          const pinH = s.pin.offsetHeight, pinTop = Math.max(0, (vh - pinH) / 2);
+          put(s.pin, "--pin-top", `${pinTop.toFixed(1)}px`);
+          s.sec.style.height = s.on ? `${(pinH + vh * (OPEN + HOLD) + s.over).toFixed(0)}px` : "";
+          s.start = layoutTop(s.sec) - pinTop; // scrollY at which the stage starts to stick
         }
       },
       frame(y) {
         for (const s of queues) {
-          const q = s.on ? easeInOut(clamp((y + vh * 0.8 - s.top) / (vh * 0.45))) : 0;
-          const d = s.on ? easeInOut(clamp((y + vh * 0.35 - s.top) / (vh * 0.45))) : 0;
+          const q = s.on ? easeInOut(clamp((y - s.start + vh * 0.25) / (vh * (OPEN + 0.25)))) : 0;
+          const d = s.on && s.over > 0 ? clamp((y - s.start - vh * OPEN) / s.over) : 0;
           put(s.fan, "--q", q.toFixed(4));
           put(s.fan, "--drift", `${(s.over * d).toFixed(1)}px`);
-          // the heading keeps its 40 from the row: it slides left with the glide, fading as it goes
-          put(s.intro, "translate", q ? `${(-s.shift * q - s.over * d).toFixed(1)}px 0` : "none");
-          put(s.intro, "opacity", (1 - 0.75 * d * Math.min(1, s.over / s.intro.offsetWidth)).toFixed(3)); // fades as far as it travels
+          // the heading leaves through the left edge with the glide, at full strength (no fade)
+          put(s.intro, "translate", d ? `${(-s.out * d).toFixed(1)}px 0` : "none");
           put(s.bar, "opacity", q.toFixed(3));
           put(s.mark, "translate", `${(d * 300).toFixed(1)}% 0`);
         }

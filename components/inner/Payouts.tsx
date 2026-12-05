@@ -45,6 +45,7 @@ const FAN = [
 export function Fan({ p }: { p: Product["process"] }) {
   return (
     <section className="isec fan-sec" data-tone="light" aria-label={p.h}>
+      <div className="fan-pin">
       <div className="fan-row">
         <div className="fan-intro">
           <h2 className="pp-h2 lines" data-r="lines"><span className="ln"><span>{p.h}</span></span></h2>
@@ -68,6 +69,7 @@ export function Fan({ p }: { p: Product["process"] }) {
         </ol>
       </div>
       <div className="fan-bar" aria-hidden="true"><i /></div>
+      </div>
     </section>
   );
 }

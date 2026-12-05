@@ -26,25 +26,38 @@
 .fan-d { position: relative; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
 .fan-t { font-weight: 600; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
 .fan-p { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
-/* the queue (designers' change list, 2026-11-30; the row and bar of their frame 377:1652): as the section comes up the screen the
-   fan straightens into a row of four while the heading slides left to make room, then the row glides left until the last card
-   is in view and the bar under it follows. PageMotion writes, on .fan: --q (0 fanned → 1 in a row), --qx0 (where the row
-   starts, in Figma px from the deck's left edge) and --drift (px); on the intro its translate; on the bar's mark its translate.
+/* the queue (designers' change list, 2026-11-30; the row and bar of their frame 377:1652), pinned like the landing page's track:
+   the heading and card 01 stay put while a little scroll opens the other three backwards into a row (the last off the screen's
+   edge), then more scroll glides the row forward until the last card is in view and the bar under it follows. PageMotion
+   writes, on .fan: --q (0 fanned → 1 in a row) and --drift (px); on the intro its translate; on the bar's mark its translate.
    Without JS (or with reduced motion) --q stays 0: the fan as drawn. */
 .fan-bar { display: none; }
 @media (min-width: 1100px) {
+  /* pinned like the landing page's Solutions track: the section is taller than the screen (PageMotion sets its height) and its
+     stage sticks while scrolling unfolds the deck and then glides the row. The cards are drawn a little larger (x1.12). */
+  .fan-sec { padding-block: 0; --u0: var(--u); overflow-x: clip; } /* the last card runs off the screen: clipped, never a sideways scroll */
+  /* the stage is only as tall as the deck (no blank bands): PageMotion centres it on the screen with --pin-top while it sticks */
+  .fan-pin { position: sticky; top: var(--pin-top, 0px); display: flex; flex-direction: column; justify-content: center; padding-block: calc(64 * var(--u)); }
+  .fan { --u: calc(var(--u0) * 1.12); }
+  /* the scrub writes translate and rotate every frame, so those never transition; the hover lift and straightening ride on
+     `transform` (the straightening is a counter-rotation of exactly what the scrub has applied), which does */
   .fan-c {
-    --lift: 0px;
-    translate: calc((var(--qx0, 0) + var(--i) * 319 - var(--x)) * var(--q, 0) * var(--u) - var(--drift, 0px)) calc((5 - var(--y)) * var(--q, 0) * var(--u) + var(--lift));
+    --lift: 0px; --up: 0;
+    translate: calc((var(--i) * 319 - var(--x)) * var(--q, 0) * var(--u) - var(--drift, 0px)) calc((5 - var(--y)) * var(--q, 0) * var(--u));
     rotate: calc(var(--r) * (1 - var(--q, 0)));
+    transform: translateY(var(--lift)) rotate(calc(var(--r) * (1 - var(--q, 0)) * -1 * var(--up)));
+    transition: transform 0.5s var(--ease);
   }
+  /* the dot patterns drift backwards inside their cards (against the scroll) while the row opens and glides: each card a little
+     more than the one before it, so the four never move as one. Driven by the same --q / --drift the cards use: scrubbed, smooth */
+  .fan-pat { translate: calc((var(--q, 0) * 12 * var(--u)) + var(--drift, 0px) * 0.05) 0; scale: calc(1.04 + var(--i) * 0.03); transform-origin: 100% 0; will-change: translate; }
   .fan-bar { display: block; position: relative; width: calc(176 * var(--u)); height: 2px; margin: calc(40 * var(--u)) auto 0; background: var(--cream); opacity: 0; }
   .fan-bar i { position: absolute; inset: 0 75% 0 0; background: var(--dark); }
   /* a covered card comes to the front, straightens and lifts: hover, keyboard focus, or a tap (PageMotion toggles .is-up) */
-  .fan-c:focus-visible, .fan-c.is-up { z-index: 5; --lift: calc(-14 * var(--u)); rotate: 0deg; }
+  .fan-c:focus-visible, .fan-c.is-up { z-index: 5; --lift: calc(-14 * var(--u)); --up: 1; }
 }
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
-  .fan-c:hover { z-index: 5; --lift: calc(-14 * var(--u)); rotate: 0deg; }
+  .fan-c:hover { z-index: 5; --lift: calc(-14 * var(--u)); --up: 1; }
 }
 /* entrance: the deck rises as one (all four squared up under 01), then 02–04 are dealt out to the right, each turning to its
    angle as it lands; then their dot patterns surface */
