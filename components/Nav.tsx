@@ -144,7 +144,7 @@ export function Nav() {
 
       <header className="nav">
         <Link className="nav-logo" href="/" aria-label="Yubit Pay">
-          <svg viewBox="0 0 100 47" width={80} height={38} role="img" aria-hidden="true" style={{ display: "block", color: "var(--white)" }}>
+          <svg viewBox="0 0 100 47" width={80} height={38} role="img" aria-hidden="true" className="nav-logo-svg" style={{ display: "block" }}>
             <use href="#logo-word" width="100" height="47" />
             <path d={TRI_D} fill="#C0F476" />
           </svg>

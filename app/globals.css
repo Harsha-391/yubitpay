@@ -69,6 +69,8 @@ h1, h2, h3 { font: inherit; }
 .nav-item::after { content: ""; position: absolute; left: 0; right: calc(18 * var(--u)); bottom: calc(-7 * var(--u)); height: 2px; border-radius: 2px; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--ease); }
 .nav-item[aria-current]::after { transform: none; } /* the scene in view */
 .nav[data-tone="light"] .nav-item::after { background: var(--deep); }
+.nav-logo-svg { color: var(--white); transition: color 0.3s; }
+.nav[data-tone="light"] .nav-logo-svg { color: var(--darkest); } /* wordmark turns dark over white sections */
 .nav-panel {
   position: absolute; left: 50%; top: calc(100% + 18 * var(--u)); min-width: calc(250 * var(--u));
   grid-template-rows: 0fr; opacity: 0; transform: translate(-50%, calc(-6 * var(--u))); pointer-events: none;
