@@ -6,6 +6,7 @@ import { NAV, ROUTES } from "@/lib/ia";
 import { lenisRef } from "@/lib/motion/lenis";
 import { Roll } from "@/lib/motion/Roll";
 import { Icon } from "./Icon";
+import { TRI_D } from "./sprite.generated";
 
 const v = (o: Record<string, number>) => o as unknown as React.CSSProperties;
 
@@ -142,12 +143,11 @@ export function Nav() {
       </div>
 
       <header className="nav">
-        <Link className="on-home" href="/" aria-label="Yubit Pay">
-          <Icon n="logo" w={68} h={32} />
-        </Link>
-        <Link className="brand on-inner" href="/">
-          <span className="brand-sym"><Icon n="waypoints" w={23} /></span>
-          yubit pay
+        <Link className="nav-logo" href="/" aria-label="Yubit Pay">
+          <svg viewBox="0 0 100 47" width={80} height={38} role="img" aria-hidden="true" style={{ display: "block", color: "var(--white)" }}>
+            <use href="#logo-word" width="100" height="47" />
+            <path d={TRI_D} fill="#C0F476" />
+          </svg>
         </Link>
         <nav className="nav-links" aria-label="Primary">
           {NAV.map((g, i) => {
