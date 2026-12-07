@@ -126,7 +126,7 @@ h1, h2, h3 { font: inherit; }
 .illu { position: relative; flex: none; width: calc(1256 * var(--u)); height: calc(436 * var(--u)); }
 .abs { position: absolute; }
 /* the Yubit Pay mark replaces the Figma sculpture image, centred in the same 656×428 slot */
-.logo-big { left: calc(368 * var(--u)); top: calc(96 * var(--u)); width: calc(520 * var(--u)); height: calc(244.4 * var(--u)); color: var(--white); }
+.logo-big { z-index: 2; /* above the connector curves: their tips end behind the letters, never across them */ left: calc(368 * var(--u)); top: calc(96 * var(--u)); width: calc(520 * var(--u)); height: calc(244.4 * var(--u)); color: var(--white); }
 .logo-big svg { width: 100%; height: 100%; overflow: visible; }
 .m .logo-big .tri-static { opacity: 0; } /* with JS the triangle lives in the story overlay so it can grow, flip and become the Y */
 
